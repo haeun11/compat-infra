@@ -15,3 +15,6 @@ crash.log
 # 기타
 verify-out/
 node_modules/
+
+# Course materials (reference only, not submitted)
+_course/

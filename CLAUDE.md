@@ -7,6 +7,14 @@
 - 자원 합계는 계정 한도(8 vCPU · 16GB · VM 8대)를 넘지 않는다.
 - Terraform provider는 `cloudstack/cloudstack ~> 0.5.0`으로 고정한다 (수업 W9 기준).
 
+## 참고 자료 (작업 전에 확인)
+- 과제 요구사항 원문: `_course/final-guide.txt` (안내서), `_course/final-notice.txt` (공지)
+- 요구사항 체크리스트: `docs/REQUIREMENTS.md` — 단계를 끝낼 때마다 해당 항목 상태와 근거를 갱신한다
+- 수업 실습 자료: `_course/W1~W9-*.txt` (PDF 원본도 같은 이름으로 있음)
+  - 격리 네트워크·Egress·포트포워딩·방화벽: W1 / 이중화: W3 / LB: W4 / 캐시: W5 / 모니터링: W6 / 보안: W7 / Terraform: W9
+- 수업 관례를 따른다 (예: 격리 네트워크 192.168.0.0/24, 게이트웨이 .1, 고정 사설 IP). 실습 자료와 다르게 하려면 이유를 먼저 설명한다.
+- `_course/`는 참고용이며 Git과 제출물에 넣지 않는다.
+
 ## 역할 분담
 - AI: 코드·설정 파일 작성, 오류 해석, 문서 초안
 - 사람: `terraform plan` 결과를 직접 읽고 `apply`·`destroy`를 승인한다. AI는 plan 결과를 요약해 보여 준 뒤 승인을 받기 전에는 apply·destroy를 실행하지 않는다. 자동 승인(-auto-approve, 권한 자동 허용)은 쓰지 않는다.
