@@ -1,0 +1,17 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.tfplan
+tf.plan
+crash.log
+
+# 시크릿
+.env
+*.pem
+*.key
+
+# 기타
+verify-out/
+node_modules/
