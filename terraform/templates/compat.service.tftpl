@@ -1,0 +1,15 @@
+[Unit]
+Description=Compat API (FastAPI)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=compat
+WorkingDirectory=/opt/compat
+EnvironmentFile=/etc/compat.env
+ExecStart=/opt/compat/venv/bin/uvicorn main:app --host 0.0.0.0 --port ${port}
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

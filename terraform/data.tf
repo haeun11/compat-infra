@@ -28,3 +28,12 @@ data "cloudstack_service_offering" "medium" {
     value = "Medium"
   }
 }
+
+# 격리 네트워크 오퍼링. W1 실습 기준 "목록에서 유일하게 활성화된 Isolated 오퍼링"이다.
+# Source NAT가 있어야 공용 IP가 붙고 포트포워딩·방화벽·Egress를 쓸 수 있다.
+data "cloudstack_network_offering" "isolated" {
+  filter {
+    name  = "name"
+    value = "^DefaultIsolatedNetworkOfferingWithSourceNatService$"
+  }
+}

@@ -1,0 +1,42 @@
+# terraform apply 결과 (2026-12-12 17:13:33 ~ 17:14:12 KST). IP·ID 가림
+terraform_data.web_config[0]: Creating...
+terraform_data.web_config[1]: Creating...
+terraform_data.web_config[0]: Creation complete after 0s [id=<ID>]
+terraform_data.web_config[1]: Creation complete after 0s [id=<ID>]
+cloudstack_instance.lb: Destroying... [id=<ID>]
+cloudstack_instance.web[1]: Creating...
+cloudstack_instance.web[0]: Creating...
+cloudstack_instance.lb: Still destroying... [id=<ID>, 00m10s elapsed]
+cloudstack_instance.web[0]: Still creating... [00m10s elapsed]
+cloudstack_instance.web[1]: Still creating... [00m10s elapsed]
+cloudstack_instance.web[0]: Creation complete after 11s [id=<ID>]
+cloudstack_instance.web[1]: Creation complete after 11s [id=<ID>]
+cloudstack_instance.lb: Still destroying... [id=<ID>, 00m20s elapsed]
+cloudstack_instance.lb: Destruction complete after 22s
+terraform_data.lb_config: Creating...
+terraform_data.lb_config: Creation complete after 0s [id=<ID>]
+cloudstack_instance.lb: Creating...
+cloudstack_instance.lb: Still creating... [00m10s elapsed]
+cloudstack_instance.lb: Creation complete after 11s [id=<ID>]
+cloudstack_port_forward.lb: Modifying... [id=<ID>]
+cloudstack_port_forward.lb: Modifications complete after 5s [id=<ID>]
+
+Apply complete! Resources: 6 added, 1 changed, 1 destroyed.
+
+Outputs:
+
+lb_private_ip = "<IP>"
+lb_public_ip = "<IP>"
+lb_ssh_command = "ssh -p 2220 ubuntu@<IP>"
+network_id = "<ID>"
+service_url = "http://<IP>"
+template_id = "<ID>"
+web_private_ips = [
+  "<IP>",
+  "<IP>",
+]
+web_ssh_commands = [
+  "ssh -J ubuntu@<IP>:2220 ubuntu@<IP>",
+  "ssh -J ubuntu@<IP>:2220 ubuntu@<IP>",
+]
+zone_id = "<ID>"

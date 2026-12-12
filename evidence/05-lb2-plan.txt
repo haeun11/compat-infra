@@ -1,0 +1,142 @@
+# terraform plan 결과: LB 1대에서 2대로 (2026-12-12, apply 전). IP·ID·학번은 가림
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # cloudstack_firewall.lb will be updated in-place
+  ~ resource "cloudstack_firewall" "lb" {
+        id            = "<ID>"
+        # (3 unchanged attributes hidden)
+
+      - rule {
+          - cidr_list = [
+              - "<IP>/32",
+            ] -> null
+          - icmp_code = 0 -> null
+          - icmp_type = 0 -> null
+          - ports     = [
+              - "2220",
+              - "80",
+            ] -> null
+          - protocol  = "tcp" -> null
+          - uuids     = {
+              - "2220" = "<ID>"
+              - "80"   = "<ID>"
+            } -> null
+        }
+      + rule {
+          + cidr_list = [
+              + "<IP>/32",
+            ]
+          + icmp_code = (known after apply)
+          + icmp_type = (known after apply)
+          + ports     = [
+              + "2220",
+              + "2221",
+              + "80",
+            ]
+          + protocol  = "tcp"
+          + uuids     = (known after apply)
+        }
+    }
+
+  # cloudstack_instance.lb[0] will be updated in-place
+  # (moved from cloudstack_instance.lb)
+  ~ resource "cloudstack_instance" "lb" {
+      ~ display_name     = "lb-<학번>" -> "lb-1-<학번>"
+        id               = "<ID>"
+      ~ name             = "lb-<학번>" -> "lb-1-<학번>"
+        tags             = {}
+        # (12 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.lb[1] will be created
+  + resource "cloudstack_instance" "lb" {
+      + display_name     = "lb-2-<학번>"
+      + expunge          = true
+      + group            = (known after apply)
+      + id               = (known after apply)
+      + ip_address       = "<IP>"
+      + name             = "lb-2-<학번>"
+      + network_id       = "<ID>"
+      + project          = (known after apply)
+      + root_disk_size   = 20
+      + service_offering = "<ID>"
+      + start_vm         = true
+      + tags             = (known after apply)
+      + template         = "<ID>"
+      + uefi             = false
+      + user_data        = (sensitive value)
+      + zone             = "DKU"
+    }
+
+  # cloudstack_loadbalancer_rule.http will be created
+  + resource "cloudstack_loadbalancer_rule" "http" {
+      + algorithm     = "roundrobin"
+      + description   = "service port 80 to lb VMs"
+      + id            = (known after apply)
+      + ip_address_id = "<ID>"
+      + member_ids    = (known after apply)
+      + name          = "http-<학번>"
+      + network_id    = "<ID>"
+      + private_port  = 80
+      + project       = (known after apply)
+      + protocol      = "tcp"
+      + public_port   = 80
+    }
+
+  # cloudstack_port_forward.lb will be updated in-place
+  ~ resource "cloudstack_port_forward" "lb" {
+        id            = "<ID>"
+        # (2 unchanged attributes hidden)
+
+      - forward {
+          - private_port       = 22 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 2220 -> null
+          - uuid               = "<ID>" -> null
+          - virtual_machine_id = "<ID>" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - forward {
+          - private_port       = 80 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 80 -> null
+          - uuid               = "<ID>" -> null
+          - virtual_machine_id = "<ID>" -> null
+            # (1 unchanged attribute hidden)
+        }
+      + forward {
+          + private_port       = 22
+          + protocol           = "tcp"
+          + public_port        = 2220
+          + uuid               = "<ID>"
+          + virtual_machine_id = "<ID>"
+        }
+      + forward {
+          + private_port       = 22
+          + protocol           = "tcp"
+          + public_port        = 2221
+          + uuid               = (known after apply)
+          + virtual_machine_id = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+Plan: 2 to add, 3 to change, 0 to destroy.
+
+Changes to Outputs:
+  - lb_private_ip    = "<IP>" -> null
+  + lb_private_ips   = [
+      + "<IP>",
+      + "<IP>",
+    ]
+  - lb_ssh_command   = "ssh -p 2220 ubuntu@<IP>" -> null
+  + lb_ssh_commands  = [
+      + "ssh -p 2220 ubuntu@<IP>",
+      + "ssh -p 2221 ubuntu@<IP>",
+    ]

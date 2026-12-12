@@ -1,6 +1,9 @@
 # 이 파일을 복사해서 terraform.tfvars 로 만든 뒤 값을 채운다.
 # terraform.tfvars 는 .gitignore 대상이라 Git에 올라가지 않는다. 이 example 파일에는 실제 값을 넣지 않는다.
-api_key           = "본인 API Key"
-secret_key        = "본인 Secret Key"
-name_prefix       = "본인 학번"
-shared_network_id = "콘솔에서 복사한 Shared Network ID"
+api_key     = "본인 API Key"
+secret_key  = "본인 Secret Key"
+name_prefix = "본인 학번"
+
+# 아래는 기본값이 있어 생략 가능
+# vpn_cidr     = "10.0.0.10/32"
+# network_cidr = "192.168.0.0/24"

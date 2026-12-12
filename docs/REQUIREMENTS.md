@@ -8,7 +8,7 @@
 ## 필수 (안 하면 큰 감점)
 | 항목 | 상태 | 근거 |
 |---|---|---|
-| 인프라 자원(네트워크, VM, LB, 보안 규칙, 스토리지)을 Terraform으로 생성. 콘솔에서 만든 건 인정 안 됨 (미사용 시 ③ 12점 0점) | ⬜ | |
+| 인프라 자원(네트워크, VM, LB, 보안 규칙, 스토리지)을 Terraform으로 생성. 콘솔에서 만든 건 인정 안 됨 (미사용 시 ③ 12점 0점) | 🟨 | terraform/, evidence/01~03 (네트워크·LB·web 완료, cache·db 남음) |
 | destroy 후 apply로 재생성 가능 | ⬜ | |
 | `terraform fmt`·`validate` 통과, variables.tf / outputs.tf 분리, `terraform.tfvars.example`만 제공 | 🟨 | terraform/ |
 | 정적 분석 1개 이상(tflint / trivy config / Checkov) + 결과 캡처 + 조치 내용(미조치는 사유) | ⬜ | |
@@ -80,6 +80,6 @@
 - [ ] 비용과 상용화 검토, 회고
 
 ## 제출
-- 마감: 14주차 수업일(12/13) 12:00 정오 / 당일 23:59까지 지각 제출 시 총점 20% 감점, 이후 불가
+- 마감: 12/14 12:00 정오 (LMS 게시물 기준) / 당일 23:59까지 지각 제출 시 총점 20% 감점, 이후 불가
 - LMS에 `학번_이름_최종과제.zip` 1개: 리포트 PDF, docs/REPORT.md, 코드 전체, 캡처 (시연 영상 권장)
-- zip에서 제외: `.terraform/`, `*.tfstate`, 실제 tfvars, `.env`, 키 파일, `node_modules`, `_course/`
+- zip에서 제외: `.terraform/`, `*.tfstate`, `tf.plan`, `*.tfplan`(plan 파일에는 시크릿이 들어 있음), 실제 tfvars, `.env`, 키 파일, `node_modules`, `_course/`

@@ -6,7 +6,37 @@ output "template_id" {
   value = data.cloudstack_template.ubuntu.id
 }
 
-output "web_ip" {
-  description = "테스트 웹 서버 사설 IP"
-  value       = cloudstack_instance.web.ip_address
+output "network_id" {
+  description = "격리 네트워크 ID"
+  value       = cloudstack_network.main.id
+}
+
+output "lb_public_ip" {
+  description = "LB 공용 IP (VPN 연결 상태에서만 접근 가능)"
+  value       = cloudstack_ipaddress.lb.ip_address
+}
+
+output "lb_private_ips" {
+  description = "LB 사설 IP 목록"
+  value       = cloudstack_instance.lb[*].ip_address
+}
+
+output "lb_ssh_commands" {
+  description = "LB SSH 접속 명령"
+  value       = [for i in range(var.lb_count) : "ssh -p ${var.lb_ssh_public_port + i} ubuntu@${cloudstack_ipaddress.lb.ip_address}"]
+}
+
+output "service_url" {
+  description = "서비스 주소 (VPN 연결 상태에서만 접근 가능)"
+  value       = "http://${cloudstack_ipaddress.lb.ip_address}"
+}
+
+output "web_private_ips" {
+  description = "web 서버 사설 IP 목록"
+  value       = cloudstack_instance.web[*].ip_address
+}
+
+output "web_ssh_commands" {
+  description = "web 서버 SSH 접속 명령 (lb-1을 거쳐 들어간다)"
+  value       = [for ip in local.web_ips : "ssh -J ubuntu@${cloudstack_ipaddress.lb.ip_address}:${var.lb_ssh_public_port} ubuntu@${ip}"]
 }

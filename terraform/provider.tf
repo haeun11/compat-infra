@@ -6,7 +6,7 @@ terraform {
       version = "~> 0.5.0"
     }
   }
-  required_version = ">= 1.0"
+  required_version = ">= 1.4" # terraform_data 사용
 }
 
 provider "cloudstack" {

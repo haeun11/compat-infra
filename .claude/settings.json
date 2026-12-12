@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./terraform/terraform.tfvars)",
+      "Read(./terraform/*.tfstate)",
+      "Read(./terraform/*.tfstate.*)",
+      "Read(./.env)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Bash(cat terraform/terraform.tfvars:*)",
+      "Bash(terraform fmt -diff:*)",
+      "Bash(terraform fmt -check -diff:*)",
+      "Bash(terraform apply -auto-approve:*)",
+      "Bash(terraform destroy -auto-approve:*)"
+    ],
+    "ask": [
+      "Bash(terraform apply:*)",
+      "Bash(terraform destroy:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}

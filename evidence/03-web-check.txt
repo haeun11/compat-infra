@@ -1,0 +1,11 @@
+# 동작 확인 (2026-12-12 17:16:06 KST). IP 가림
+
+$ GET /health 20회, 응답한 서버별 횟수
+     10 web-1
+     10 web-2
+
+$ POST /api/compat
+{"score":68,"relations":{"day_stem":"상생","day_branch":"보통","year_branch":"보통"},"elements":{"total":{"목":2,"화":1,"토":4,"금":3,"수":0},"missing":["수"]},"person_a":{"pillars":{"year":"무인","day":"신유","hour":"을미"},"elements":{"목":2,"화":0,"토":2,"금":2,"수":0}},"person_b":{"pillars":{"year":"정축","day":"무신"},"elements":{"목":0,"화":1,"토":2,"금":1,"수":0}},"cached":false,"server":"web-1"}
+
+$ terraform plan
+No changes. Your infrastructure matches the configuration.

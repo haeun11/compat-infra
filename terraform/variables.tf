@@ -17,25 +17,79 @@ variable "secret_key" {
 }
 
 variable "name_prefix" {
-  description = "학번. VM 이름 접미사로 쓴다 (예: web-1-20241234)"
+  description = "학번. 자원 이름 접미사로 쓴다 (예: lb-20241234)"
   type        = string
 }
 
-variable "shared_network_id" {
-  description = "붙일 Shared Network 의 ID. 콘솔 Network > Guest Networks 상세 화면에서 확인한다"
+# ── 네트워크 (W1·W3 Isolated Network 관례) ───────────────────
+variable "network_cidr" {
+  description = "격리 네트워크 대역"
   type        = string
+  default     = "192.168.0.0/24"
+}
+
+variable "network_gateway" {
+  description = "격리 네트워크 게이트웨이 (가상 라우터)"
+  type        = string
+  default     = "192.168.0.1"
+}
+
+# 노트북의 VPN 주소는 10.8.0.x지만 방화벽에는 10.0.0.10으로 도착한다 (중간에서 출발지 주소 변환, nginx 로그로 확인).
+# 그래서 W1 실습 값(10.8.0.0/24) 대신 실제 도착 주소 하나만 허용한다.
+variable "vpn_cidr" {
+  description = "VPN 접속이 방화벽에 도착할 때의 출발지 주소. 인바운드 방화벽에서 이 주소만 허용한다"
+  type        = string
+  default     = "10.0.0.10/32"
+}
+
+# ── 고정 IP (lb .20, .21 / web .10, .11 / cache .30 / db .40) ──────
+variable "lb_ip_start" {
+  description = "첫 번째 LB 사설 IP의 끝자리. 다음 서버는 1씩 커진다 (.20, .21)"
+  type        = number
+  default     = 20
+}
+
+variable "web_ip_start" {
+  description = "첫 번째 web 서버 사설 IP의 끝자리. 다음 서버는 1씩 커진다 (.10, .11, .12)"
+  type        = number
+  default     = 10
+}
+
+variable "lb_ssh_public_port" {
+  description = "첫 번째 LB의 SSH 공용 포트. 다음 LB는 1씩 커진다 (2220 → lb-1, 2221 → lb-2)"
+  type        = number
+  default     = 2220
+}
+
+# ── 규모 ──────────────────────────────────────────────────────
+variable "lb_count" {
+  description = "LB 대수"
+  type        = number
+  default     = 2
+
+  validation {
+    condition     = var.lb_count >= 1 && var.lb_count <= 2
+    error_message = "lb_count는 1~2만 가능하다 (SPEC §6: 계정 한도 8 vCPU)."
+  }
 }
 
 variable "web_count" {
   description = "웹 서버 대수"
   type        = number
   default     = 2
+
+  validation {
+    condition     = var.web_count >= 1 && var.web_count <= 3
+    error_message = "web_count는 1~3만 가능하다 (SPEC §6: 계정 한도 8 vCPU)."
+  }
 }
 
+# ── VM 접속 ───────────────────────────────────────────────────
 variable "vm_password" {
   description = "ubuntu 계정 비밀번호 (실습용)"
   type        = string
   default     = "****"
+  sensitive   = true
 }
 
 variable "extra_ssh_authorized_keys" {
