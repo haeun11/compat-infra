@@ -1,0 +1,35 @@
+# terraform apply 1차 시도: LB 1대에서 2대로 (2026-12-12 17:27:55~17:28:15 KST). IP·ID·학번 가림
+# 결과: 일부만 적용됨. lb-2 생성이 계정 디스크 한도(120GB)에 걸려 실패
+
+cloudstack_instance.lb[1]: Creating...
+cloudstack_firewall.lb: Modifying... [id=<ID>]
+cloudstack_instance.lb[0]: Modifying... [id=<ID>]
+cloudstack_firewall.lb: Modifications complete after 10s [id=<ID>]
+cloudstack_instance.lb[0]: Still modifying... [id=<ID>, 00m10s elapsed]
+cloudstack_instance.lb[0]: Modifications complete after 20s [id=<ID>]
+
+Error: Error creating the new instance lb-2-<학번>: CloudStack API error 535 (CSExceptionErrorCode: 9999): Maximum amount of resources of Type = 'primary_storage' for Account Name = <학번> in Domain Id = 2 is exceeded: Account Resource Limit = (120.00 GB) 128849018880, Current Account Resource Amount = (120.00 GB) 128849018880, Current Account Resource Reservation = (0 bytes) 0, Requested Resource Amount = (20.00 GB) 21474836480.
+
+  with cloudstack_instance.lb[1],
+  on main.tf line 36, in resource "cloudstack_instance" "lb":
+  36: resource "cloudstack_instance" "lb" {
+
+
+# 적용 중 1초마다 GET /health (200=정상, 000=응답 없음)
+17:27:55 200
+17:27:57 200
+17:27:58 200
+17:28:01 000
+17:28:04 000
+17:28:08 000
+17:28:11 000
+17:28:14 000
+17:28:18 000
+17:28:21 000
+17:28:24 000
+17:28:27 000
+17:28:31 000
+17:28:32 200
+17:28:33 200
+17:28:35 200
+17:28:36 200

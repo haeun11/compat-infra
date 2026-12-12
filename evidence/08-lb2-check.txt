@@ -1,0 +1,16 @@
+# LB 2대 동작 확인 (2026-12-12 17:38:05 KST). IP 가림
+
+$ GET /health 40회, HTTP 코드와 응답한 web 서버별 횟수
+     20 web-1 200
+     20 web-2 200
+
+$ 관리용 SSH 포트 (2220 → lb-1, 2221 → lb-2) 응답 문구
+2220 SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.13
+2221 SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.13
+
+$ POST /api/compat
+{"score":82,"relations":{"day_stem":"상생","day_branch":"삼합","year_branch":"보통"},"elements":{"total":{"목":1,
+
+
+$ terraform plan
+No changes. Your infrastructure matches the configuration.
