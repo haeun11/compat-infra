@@ -1,0 +1,109 @@
+# terraform apply 결과: cache·db 생성, lb·web 교체 (2026-12-12 17:58:28 ~ 17:59:16 KST, exit 0). IP·ID 가림
+
+terraform_data.cache_config: Creating...
+terraform_data.db_config: Creating...
+terraform_data.db_config: Creation complete after 0s [id=<ID>]
+terraform_data.cache_config: Creation complete after 0s [id=<ID>]
+cloudstack_loadbalancer_rule.http: Destroying... [id=<ID>]
+cloudstack_instance.web[1]: Destroying... [id=<ID>]
+cloudstack_instance.web[0]: Destroying... [id=<ID>]
+cloudstack_instance.cache: Creating...
+cloudstack_instance.db: Creating...
+cloudstack_loadbalancer_rule.http: Destruction complete after 6s
+cloudstack_instance.lb[1]: Destroying... [id=<ID>]
+cloudstack_instance.lb[0]: Destroying... [id=<ID>]
+cloudstack_instance.web[0]: Still destroying... [id=<ID>, 00m10s elapsed]
+cloudstack_instance.web[1]: Still destroying... [id=<ID>, 00m10s elapsed]
+cloudstack_instance.db: Still creating... [00m10s elapsed]
+cloudstack_instance.cache: Still creating... [00m10s elapsed]
+cloudstack_instance.cache: Creation complete after 11s [id=<ID>]
+cloudstack_instance.db: Creation complete after 11s [id=<ID>]
+cloudstack_instance.lb[0]: Still destroying... [id=<ID>, 00m10s elapsed]
+cloudstack_instance.lb[1]: Still destroying... [id=<ID>, 00m10s elapsed]
+cloudstack_instance.web[1]: Still destroying... [id=<ID>, 00m20s elapsed]
+cloudstack_instance.web[0]: Still destroying... [id=<ID>, 00m20s elapsed]
+cloudstack_instance.web[0]: Destruction complete after 22s
+cloudstack_instance.web[1]: Destruction complete after 22s
+terraform_data.web_config[1]: Modifying... [id=<ID>]
+terraform_data.web_config[0]: Modifying... [id=<ID>]
+terraform_data.web_config[1]: Modifications complete after 0s [id=<ID>]
+terraform_data.web_config[0]: Modifications complete after 0s [id=<ID>]
+cloudstack_instance.web[0]: Creating...
+cloudstack_instance.web[1]: Creating...
+cloudstack_instance.lb[1]: Still destroying... [id=<ID>, 00m20s elapsed]
+cloudstack_instance.lb[0]: Still destroying... [id=<ID>, 00m20s elapsed]
+cloudstack_instance.lb[0]: Destruction complete after 21s
+cloudstack_instance.lb[1]: Destruction complete after 21s
+terraform_data.lb_config: Modifying... [id=<ID>]
+terraform_data.lb_config: Modifications complete after 0s [id=<ID>]
+cloudstack_instance.lb[0]: Creating...
+cloudstack_instance.lb[1]: Creating...
+cloudstack_instance.web[0]: Still creating... [00m10s elapsed]
+cloudstack_instance.web[1]: Still creating... [00m10s elapsed]
+cloudstack_instance.web[1]: Creation complete after 10s [id=<ID>]
+cloudstack_instance.web[0]: Creation complete after 11s [id=<ID>]
+cloudstack_instance.lb[1]: Still creating... [00m10s elapsed]
+cloudstack_instance.lb[0]: Still creating... [00m10s elapsed]
+cloudstack_instance.lb[0]: Creation complete after 11s [id=<ID>]
+cloudstack_instance.lb[1]: Creation complete after 11s [id=<ID>]
+cloudstack_port_forward.lb: Modifying... [id=<ID>]
+cloudstack_port_forward.lb: Modifications complete after 5s [id=<ID>]
+cloudstack_loadbalancer_rule.http: Creating...
+cloudstack_loadbalancer_rule.http: Creation complete after 4s [id=<ID>]
+
+Apply complete! Resources: 9 added, 4 changed, 5 destroyed.
+
+Outputs:
+
+cache_private_ip = "<cache>"
+data_ssh_commands = [
+  "ssh -J ubuntu@<IP>:2220 ubuntu@<cache>",
+  "ssh -J ubuntu@<IP>:2220 ubuntu@<db>",
+]
+db_private_ip = "<db>"
+lb_private_ips = [
+  "<lb-1>",
+  "<lb-2>",
+]
+lb_public_ip = "<IP>"
+lb_ssh_commands = [
+  "ssh -p 2220 ubuntu@<IP>",
+  "ssh -p 2221 ubuntu@<IP>",
+]
+network_id = "<ID>"
+service_url = "http://<IP>"
+template_id = "<ID>"
+web_private_ips = [
+  "<web-1>",
+  "<web-2>",
+]
+web_ssh_commands = [
+  "ssh -J ubuntu@<IP>:2220 ubuntu@<web-1>",
+  "ssh -J ubuntu@<IP>:2220 ubuntu@<web-2>",
+]
+zone_id = "<ID>"
+
+# 적용 중 GET /health (5초 간격, KST). 000=응답 없음, 503·404=새 서버 준비 중, 200=정상
+17:58:28 200
+17:58:33 000
+17:58:42 000
+17:58:50 000
+17:58:58 000
+17:59:06 000
+17:59:15 000
+17:59:23 503
+17:59:28 503
+17:59:33 503
+17:59:39 503
+17:59:44 503
+17:59:49 503
+17:59:54 503
+18:00:00 503
+18:00:05 503
+18:00:10 404
+18:00:15 404
+18:00:21 404
+18:00:26 404
+18:00:31 200
+18:00:37 200
+18:00:42 200

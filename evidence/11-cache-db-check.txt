@@ -1,0 +1,92 @@
+# cache·db 동작 확인 (2026-12-12 18:01:42 KST). IP·학번 가림
+
+## 1. 같은 조합을 3번 조회 (POST /api/compat): LB와 캐시 사용 여부
+1번째: x-lb: lb-2 "score":78 "cached":false "server":"web-2" 
+2번째: x-lb: lb-1 "score":78 "cached":true "server":"web-2" 
+3번째: x-lb: lb-2 "score":78 "cached":true "server":"web-1" 
+
+## 2. GET /health 40회: LB × web 조합별 횟수
+     10 lb-1 {"status":"ok","server":"web-1","redis":true,"db":true}
+     10 lb-1 {"status":"ok","server":"web-2","redis":true,"db":true}
+     10 lb-2 {"status":"ok","server":"web-1","redis":true,"db":true}
+     10 lb-2 {"status":"ok","server":"web-2","redis":true,"db":true}
+
+## 3. db에 쌓인 조회 기록 (최근 6건, 시각은 UTC)
++----+-------------------------+-------+-----------+--------+
+| id | created_at              | score | cache_hit | server |
++----+-------------------------+-------+-----------+--------+
+|  6 | 2026-12-12 09:01:43.419 |    78 |         1 | web-1  |
+|  5 | 2026-12-12 09:01:42.911 |    78 |         1 | web-2  |
+|  4 | 2026-12-12 09:01:42.347 |    78 |         0 | web-2  |
+|  3 | 2026-12-12 09:01:18.215 |    60 |         1 | web-1  |
+|  2 | 2026-12-12 09:01:18.002 |    60 |         1 | web-1  |
+|  1 | 2026-12-12 09:01:17.773 |    60 |         0 | web-2  |
++----+-------------------------+-------+-----------+--------+
++-------+------+
+| total | hits |
++-------+------+
+|     6 |    4 |
++-------+------+
+
+## 4. db 앱 계정 권한
+GRANT USAGE ON *.* TO `compat`@`<web-1>` IDENTIFIED BY PASSWORD <가림>
+GRANT SELECT, INSERT ON `compat`.`compat_history` TO `compat`@`<web-1>`
+
+## 5. 내부 방화벽(ufw)
+[cache]
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    <lb-1>              
+22/tcp                     ALLOW IN    <lb-2>              
+9100/tcp                   ALLOW IN    <내부 네트워크>            
+6379/tcp                   ALLOW IN    <web-1>              
+6379/tcp                   ALLOW IN    <web-2>              
+6379/tcp                   ALLOW IN    <web-3자리>              
+
+[db]
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    <lb-1>              
+22/tcp                     ALLOW IN    <lb-2>              
+9100/tcp                   ALLOW IN    <내부 네트워크>            
+3306/tcp                   ALLOW IN    <web-1>              
+3306/tcp                   ALLOW IN    <web-2>              
+3306/tcp                   ALLOW IN    <web-3자리>              
+
+
+## 6. 실제로 막히는지: web-1과 lb-1에서 접속 시도
+[web-1에서]
+<cache>:6379 열림
+<db>:3306 열림
+<cache>:22 막힘
+<db>:22 막힘
+[lb-1에서]
+<cache>:6379 막힘
+<db>:3306 막힘
+<cache>:22 열림
+<db>:22 열림
+
+## 7. Redis 비밀번호 없이 접속 (web-1에서)
+-NOAUTH Authentication required.
+
+## 8. Redis 설정 (메모리 한도, 정책)
+bind 0.0.0.0
+maxmemory 1gb
+maxmemory-policy allkeys-lru
+save ""
+appendonly no
+-rw------- 1 redis redis 482 Dec 12 08:58 /etc/redis/compat.conf
+-rw------- 1 root root 410 Dec 12 08:59 /etc/compat.env
+
+## 9. terraform plan
+No changes. Your infrastructure matches the configuration.
