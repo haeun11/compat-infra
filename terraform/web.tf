@@ -10,14 +10,19 @@ locals {
 
   web_user_data = [for i in range(var.web_count) : templatefile("${path.module}/templates/cloud-init.tftpl", {
     role                      = "web"
-    packages                  = ["python3-venv", "curl"]
+    packages                  = ["python3-venv", "curl", "prometheus-node-exporter"]
     vm_password               = var.vm_password
     extra_ssh_authorized_keys = var.extra_ssh_authorized_keys
+    private_files             = ["/etc/compat.env"]
     files = merge(
       { for f in local.app_files : "/opt/compat/${f}" => file("${path.module}/../app/${f}") },
       {
         "/etc/compat.env" = templatefile("${path.module}/templates/compat.env.tftpl", {
-          server_name = "web-${i + 1}"
+          server_name    = "web-${i + 1}"
+          redis_host     = local.cache_ip
+          redis_password = var.redis_password
+          db_host        = local.db_ip
+          db_password    = var.db_password
         })
         "/etc/systemd/system/compat.service" = templatefile("${path.module}/templates/compat.service.tftpl", {
           port = local.web_port

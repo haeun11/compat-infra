@@ -6,9 +6,10 @@ locals {
 
   lb_user_data = templatefile("${path.module}/templates/cloud-init.tftpl", {
     role                      = "lb"
-    packages                  = ["nginx", "curl"]
+    packages                  = ["nginx", "curl", "prometheus-node-exporter"]
     vm_password               = var.vm_password
     extra_ssh_authorized_keys = var.extra_ssh_authorized_keys
+    private_files             = []
     files = {
       "/etc/nginx/conf.d/lb.conf" = templatefile("${path.module}/templates/lb.conf.tftpl", {
         web_ips  = local.web_ips

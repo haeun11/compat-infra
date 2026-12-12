@@ -1,0 +1,5 @@
+# 기본값은 127.0.0.1만 듣는다. 접속은 ufw와 계정의 접속 주소로 web 서버에만 허용한다.
+[mysqld]
+bind-address = 0.0.0.0
+skip-name-resolve
+innodb_buffer_pool_size = 512M

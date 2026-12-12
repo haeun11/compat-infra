@@ -10,10 +10,18 @@ upstream web {
 %{ endfor ~}
 }
 
+# 서버 이름(lb-1-학번)에서 학번을 뺀 "lb-1"만 응답 헤더 X-LB에 담는다.
+# 어느 LB가 응답했는지 밖에서 보여야 LB 장애 실험을 잴 수 있다.
+map $hostname $lb_name {
+    default          unknown;
+    ~^(?<n>lb-\d+)   $n;
+}
+
 server {
     listen 80;
     server_name _;
     access_log /var/log/nginx/lb_access.log lb;
+    add_header X-LB $lb_name always;
 
     location / {
         proxy_pass http://web;

@@ -55,6 +55,18 @@ variable "web_ip_start" {
   default     = 10
 }
 
+variable "cache_ip_host" {
+  description = "cache 서버 사설 IP의 끝자리"
+  type        = number
+  default     = 30
+}
+
+variable "db_ip_host" {
+  description = "db 서버 사설 IP의 끝자리"
+  type        = number
+  default     = 40
+}
+
 variable "lb_ssh_public_port" {
   description = "첫 번째 LB의 SSH 공용 포트. 다음 LB는 1씩 커진다 (2220 → lb-1, 2221 → lb-2)"
   type        = number
@@ -84,13 +96,43 @@ variable "web_count" {
   }
 }
 
-# ── VM 접속 ───────────────────────────────────────────────────
+# ── 비밀번호 ──────────────────────────────────────────────────
+# 기본값을 두지 않는다. terraform.tfvars에만 적는다 (scripts/add-passwords.sh가 무작위 값을 만들어 넣는다).
+# 설정 파일·SQL에 그대로 들어가므로 영문과 숫자만 허용한다.
 variable "vm_password" {
-  description = "ubuntu 계정 비밀번호 (실습용)"
+  description = "ubuntu 계정 비밀번호 (SSH 접속용)"
   type        = string
-  default     = "****"
   sensitive   = true
+
+  validation {
+    condition     = can(regex("^[A-Za-z0-9]{12,}$", var.vm_password))
+    error_message = "vm_password는 영문과 숫자로 12자 이상이어야 한다."
+  }
 }
+
+variable "redis_password" {
+  description = "cache(Redis) 접속 비밀번호"
+  type        = string
+  sensitive   = true
+
+  validation {
+    condition     = can(regex("^[A-Za-z0-9]{12,}$", var.redis_password))
+    error_message = "redis_password는 영문과 숫자로 12자 이상이어야 한다."
+  }
+}
+
+variable "db_password" {
+  description = "db(MariaDB) compat 계정 비밀번호"
+  type        = string
+  sensitive   = true
+
+  validation {
+    condition     = can(regex("^[A-Za-z0-9]{12,}$", var.db_password))
+    error_message = "db_password는 영문과 숫자로 12자 이상이어야 한다."
+  }
+}
+
+# ── VM 접속 ───────────────────────────────────────────────────
 
 variable "extra_ssh_authorized_keys" {
   description = "cloud-init으로 ubuntu 계정에 추가할 공개키 목록 (보통 비워 둔다)"

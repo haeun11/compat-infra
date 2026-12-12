@@ -74,6 +74,11 @@ resource "cloudstack_loadbalancer_rule" "http" {
 
   # 같은 공용 IP의 80번 포트포워딩이 먼저 지워져야 이 규칙을 만들 수 있다.
   depends_on = [cloudstack_port_forward.lb]
+
+  # LB VM이 새로 만들어지면 이 규칙도 새로 만든다. 이미 지워진 VM을 규칙에서 빼려다 오류가 나는 일을 피한다.
+  lifecycle {
+    replace_triggered_by = [cloudstack_instance.lb]
+  }
 }
 
 # ── 인바운드 방화벽 ───────────────────────────────────────────

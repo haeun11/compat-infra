@@ -1,0 +1,11 @@
+-- 첫 부팅 때 root가 한 번 실행한다.
+CREATE DATABASE IF NOT EXISTS compat CHARACTER SET utf8mb4;
+USE compat;
+
+${schema}
+
+-- 앱 계정: web 서버 주소에서만 접속할 수 있고, 기록을 넣고 읽기만 한다 (삭제·수정 불가).
+%{ for ip in web_ips ~}
+CREATE USER IF NOT EXISTS 'compat'@'${ip}' IDENTIFIED BY '${db_password}';
+GRANT SELECT, INSERT ON compat.compat_history TO 'compat'@'${ip}';
+%{ endfor ~}
