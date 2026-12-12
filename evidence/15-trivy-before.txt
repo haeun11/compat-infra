@@ -1,0 +1,106 @@
+# trivy 정적 분석, 조치 전 (2026-12-12 23:47 KST, 커밋 7cb544a)
+# 비밀값 파일(tfvars, tfstate, plan)을 읽지 않도록 Git에 올라간 파일만 따로 복사해 검사했다.
+
+## 1. Terraform 설정 검사
+$ trivy config terraform
+2026-12-12T23:47:24+09:00	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-12-12T23:47:24+09:00	INFO	[checks-client] Using existing checks from cache	path="<사용자 폴더>\\AppData\\Local\\trivy\\policy\\content"
+2026-12-12T23:47:27+09:00	INFO	[terraform scanner] Scanning root module	file_path="."
+2026-12-12T23:47:27+09:00	WARN	[terraform parser] Variable values were not found in the environment or variable files. Evaluating may not work correctly.	module="root" variables="api_key, db_password, name_prefix, redis_password, secret_key, vm_password"
+2026-12-12T23:47:27+09:00	INFO	Detected config files	num=1
+
+Report Summary
+
+┌────────┬───────────┬───────────────────┐
+│ Target │   Type    │ Misconfigurations │
+├────────┼───────────┼───────────────────┤
+│ .      │ terraform │         0         │
+└────────┴───────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+## 2. 실제로 적용된 규칙 목록
+$ trivy config --include-non-failures terraform
+PASS: AWS-0019 (HIGH): No issues found
+PASS: AWS-0056 (MEDIUM): No issues found
+PASS: AWS-0058 (MEDIUM): No issues found
+PASS: AWS-0059 (MEDIUM): No issues found
+PASS: AWS-0060 (MEDIUM): No issues found
+PASS: AWS-0061 (MEDIUM): No issues found
+PASS: AWS-0062 (MEDIUM): No issues found
+PASS: AWS-0063 (MEDIUM): No issues found
+PASS: AWS-0123 (MEDIUM): No issues found
+PASS: AWS-0140 (LOW): No issues found
+PASS: AWS-0141 (CRITICAL): No issues found
+PASS: AWS-0143 (LOW): No issues found
+PASS: AWS-0342 (MEDIUM): No issues found
+PASS: AWS-0345 (HIGH): No issues found
+PASS: AWS-0346 (HIGH): No issues found
+PASS: AZU-0007 (HIGH): No issues found
+PASS: AZU-0008 (HIGH): No issues found
+PASS: AZU-0009 (MEDIUM): No issues found
+PASS: AZU-0010 (HIGH): No issues found
+PASS: AZU-0011 (CRITICAL): No issues found
+PASS: AZU-0012 (CRITICAL): No issues found
+PASS: AZU-0056 (MEDIUM): No issues found
+PASS: AZU-0057 (MEDIUM): No issues found
+PASS: AZU-0058 (LOW): No issues found
+PASS: AZU-0059 (HIGH): No issues found
+PASS: AZU-0060 (MEDIUM): No issues found
+PASS: AZU-0061 (MEDIUM): No issues found
+PASS: CLDSTK-0001 (HIGH): No issues found
+PASS: GCP-0027 (CRITICAL): No issues found
+PASS: GCP-0029 (LOW): No issues found
+PASS: GCP-0030 (MEDIUM): No issues found
+PASS: GCP-0031 (HIGH): No issues found
+PASS: GCP-0032 (MEDIUM): No issues found
+PASS: GCP-0033 (LOW): No issues found
+PASS: GCP-0034 (LOW): No issues found
+PASS: GCP-0035 (CRITICAL): No issues found
+PASS: GCP-0036 (MEDIUM): No issues found
+PASS: GCP-0037 (CRITICAL): No issues found
+PASS: GCP-0039 (CRITICAL): No issues found
+PASS: GCP-0041 (MEDIUM): No issues found
+PASS: GCP-0042 (MEDIUM): No issues found
+PASS: GCP-0043 (HIGH): No issues found
+PASS: GCP-0044 (CRITICAL): No issues found
+PASS: GCP-0045 (MEDIUM): No issues found
+PASS: GCP-0067 (MEDIUM): No issues found
+PASS: GCP-0070 (HIGH): No issues found
+PASS: GCP-0071 (MEDIUM): No issues found
+PASS: GCP-0072 (MEDIUM): No issues found
+PASS: GCP-0073 (MEDIUM): No issues found
+PASS: GCP-0074 (LOW): No issues found
+PASS: GCP-0075 (LOW): No issues found
+PASS: GCP-0076 (MEDIUM): No issues found
+
+해석: 통과로 나온 규칙 52개 중 CloudStack용은 CLDSTK-0001(서버 초기 설정 user_data에 비밀값을 넣지 말 것) 1개뿐이다.
+나머지는 AWS·Azure·GCP용이라 우리 자원과 관계가 없다.
+CLDSTK-0001도 놓친 것이 있다. 우리 user_data에는 VM·Redis·DB 비밀번호가 실제로 들어간다(templates/cloud-init.tftpl 등).
+가짜 비밀번호를 변수로 넣어 다시 검사해도 0건이었다. 정해진 모양의 비밀값만 찾는 규칙이기 때문으로 보인다.
+그래서 '0건'은 '안전하다'는 뜻이 아니며, 우리 자원에 맞는 규칙을 직접 만들어 보완해야 한다.
+
+## 3. 앱 라이브러리의 알려진 취약점과 비밀값
+$ trivy fs --scanners vuln,secret .
+2026-12-12T23:47:31+09:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-12T23:47:31+09:00	INFO	[secret] Secret scanning is enabled
+2026-12-12T23:47:31+09:00	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-12T23:47:31+09:00	INFO	[secret] Please see https://trivy.dev/docs/v0.77/guide/scanner/secret#recommendation for faster secret detection
+2026-12-12T23:47:31+09:00	WARN	[pip] Unable to find python `site-packages` directory. License detection is skipped.	err="unable to find path to Python executable"
+2026-12-12T23:47:31+09:00	INFO	Number of language-specific files	num=1
+2026-12-12T23:47:31+09:00	INFO	[pip] Detecting vulnerabilities...
+
+Report Summary
+
+┌──────────────────────┬──────┬─────────────────┬─────────┐
+│        Target        │ Type │ Vulnerabilities │ Secrets │
+├──────────────────────┼──────┼─────────────────┼─────────┤
+│ app/requirements.txt │ pip  │        0        │    -    │
+└──────────────────────┴──────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+범위: requirements.txt에 직접 적은 4개만 검사됨. 함께 설치되는 하위 라이브러리는 포함되지 않음

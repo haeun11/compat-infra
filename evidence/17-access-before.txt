@@ -1,0 +1,9 @@
+# 서버 접속 설정 확인, 조치 전 (2026-12-12 23:48 KST). 읽기만 함
+서버 | 비밀번호 로그인 | 내부 방화벽(ufw) | 열쇠(공개키) 접속 준비
+lb-1 | yes | inactive | yes
+lb-2 | yes | inactive | yes
+web-1 | yes | inactive | yes
+web-2 | yes | inactive | yes
+cache | yes | active | yes
+db | yes | active | yes
+monitor | yes | active | yes

@@ -11,9 +11,9 @@
 | 인프라 자원(네트워크, VM, LB, 보안 규칙, 스토리지)을 Terraform으로 생성. 콘솔에서 만든 건 인정 안 됨 (미사용 시 ③ 12점 0점) | 🟨 | terraform/, evidence/01~03, 07~14 (네트워크·LB·web·cache·db·모니터링 완료) |
 | destroy 후 apply로 재생성 가능 | ⬜ | |
 | `terraform fmt`·`validate` 통과, variables.tf / outputs.tf 분리, `terraform.tfvars.example`만 제공 | 🟨 | terraform/ |
-| 정적 분석 1개 이상(tflint / trivy config / Checkov) + 결과 캡처 + 조치 내용(미조치는 사유) | ⬜ | |
+| 정적 분석 1개 이상(tflint / trivy config / Checkov) + 결과 캡처 + 조치 내용(미조치는 사유) | 🟨 | evidence/15 (조치 전 검사 완료, 조치는 아직) |
 | 시나리오 2개 이상 재현·대응, **그중 하나는 S1 또는 S4** | ⬜ | scenarios/ |
-| 시크릿(API 키, 비밀번호, tfvars, tfstate, .env, 키 파일) 실제 값이 제출물·캡처·커밋 이력에 없음 (위반 시 -10점) | 🟨 | .gitignore |
+| 시크릿(API 키, 비밀번호, tfvars, tfstate, .env, 키 파일) 실제 값이 제출물·캡처·커밋 이력에 없음 (위반 시 -10점) | 🟨 | .gitignore, evidence/16 (gitleaks 이력 검사 0건. 예전 기본 비밀번호는 이력에 남음) |
 | 캡처에서 IP, 키, 계정 정보 가림 | ⬜ | |
 | 오픈소스 사용 시 THIRD_PARTY.md (이름, 버전, 라이선스, 출처) (위반 시 -5점) | ⬜ | |
 | 실제 개인정보 사용 금지, 서비스 이름이 실제 회사와 겹치지 않게 | ✅ | docs/SPEC.md |

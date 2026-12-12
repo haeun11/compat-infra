@@ -1,0 +1,25 @@
+# gitleaks 비밀값 검사 (2026-12-12 23:47 KST, 커밋 7cb544a)
+# --redact: 찾은 값이 있어도 원문을 가린다
+
+## 1. 커밋 이력 전체
+$ gitleaks git --redact -v .
+11:47PM INF 12 commits scanned.
+11:47PM INF scanned ~134200 bytes (134.20 KB) in 691ms
+11:47PM INF no leaks found
+
+## 2. 현재 Git에 올라간 파일
+$ gitleaks dir --redact -v .
+11:47PM INF scanned ~121096 bytes (121.10 KB) in 86.1ms
+11:47PM INF no leaks found
+
+## 3. 이력에 올라간 적 있는 금지 파일(tfvars, tfstate, plan, .env, 키)
+없음
+
+## 4. 도구가 정말 잡는지 확인 (가짜 키를 넣은 임시 저장소)
+11:47PM INF 1 commits scanned.
+11:47PM INF scanned ~43 bytes (43 bytes) in 586ms
+11:47PM WRN leaks found: 1
+
+## 5. 도구가 못 잡은 것 (직접 확인)
+예전 VM 비밀번호 기본값이 variables.tf에 있던 커밋: 8개 / 전체 12개. 현재 코드에는 없음.
+수업 자료에도 나오는 짧은 값이라 gitleaks의 무작위 문자열 규칙에 걸리지 않았다.
