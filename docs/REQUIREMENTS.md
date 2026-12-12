@@ -8,7 +8,7 @@
 ## 필수 (안 하면 큰 감점)
 | 항목 | 상태 | 근거 |
 |---|---|---|
-| 인프라 자원(네트워크, VM, LB, 보안 규칙, 스토리지)을 Terraform으로 생성. 콘솔에서 만든 건 인정 안 됨 (미사용 시 ③ 12점 0점) | 🟨 | terraform/, evidence/01~03, 07~11 (네트워크·LB·web·cache·db 완료, 모니터링 남음) |
+| 인프라 자원(네트워크, VM, LB, 보안 규칙, 스토리지)을 Terraform으로 생성. 콘솔에서 만든 건 인정 안 됨 (미사용 시 ③ 12점 0점) | 🟨 | terraform/, evidence/01~03, 07~14 (네트워크·LB·web·cache·db·모니터링 완료) |
 | destroy 후 apply로 재생성 가능 | ⬜ | |
 | `terraform fmt`·`validate` 통과, variables.tf / outputs.tf 분리, `terraform.tfvars.example`만 제공 | 🟨 | terraform/ |
 | 정적 분석 1개 이상(tflint / trivy config / Checkov) + 결과 캡처 + 조치 내용(미조치는 사유) | ⬜ | |
@@ -35,7 +35,7 @@
 - [ ] 이중화와 SPOF 제거 (5)
 - [ ] 부하 분산·확장·캐시 (5)
 - [ ] 네트워크와 접근 경로 분리 (3)
-- [ ] 모니터링 (안내서: 1~7주차 내용이 설계에 드러나야 함) — node_exporter 설치됨, Prometheus·Grafana 코드 작성됨 (terraform/monitor.tf, apply 전)
+- [x] 모니터링 (안내서: 1~7주차 내용이 설계에 드러나야 함) — terraform/monitor.tf, evidence/12~14
 - [ ] 대안 비교와 트레이드오프 (3)
 
 ### ③ 구축·재현성 (12)

@@ -87,7 +87,7 @@ variable "lb_count" {
 
   validation {
     condition     = var.lb_count >= 1 && var.lb_count <= 2
-    error_message = "lb_count는 1~2만 가능하다 (SPEC §6: 계정 한도 8 vCPU)."
+    error_message = "lb_count는 1~2만 가능하다 (SPEC §6의 최대 구성)."
   }
 }
 
@@ -98,7 +98,7 @@ variable "web_count" {
 
   validation {
     condition     = var.web_count >= 1 && var.web_count <= 3
-    error_message = "web_count는 1~3만 가능하다 (SPEC §6: 계정 한도 8 vCPU)."
+    error_message = "web_count는 1~3만 가능하다 (SPEC §6의 최대 구성)."
   }
 }
 

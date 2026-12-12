@@ -1,0 +1,61 @@
+# 모니터링 서버 동작 확인 (2026-12-12 23:36:54 KST)
+
+## 1. 실행 상태
+prometheus active
+prometheus-blackbox-exporter active
+grafana-server active
+
+## 2. 설치 버전
+grafana	13.4.0
+prometheus	2.45.3+ds-2ubuntu0.3
+prometheus-blackbox-exporter	0.24.0-2ubuntu0.3
+prometheus-node-exporter	1.7.0-1ubuntu0.3
+
+## 3. 서버 상태 up (1=정상, web-3은 아직 만들지 않은 자리라 0)
+  node cache 1
+  node db 1
+  node lb-1 1
+  node lb-2 1
+  node monitor 1
+  node web-1 1
+  node web-2 1
+  node web-3 0
+
+## 4. 서비스 점검 probe_success (1=정상)
+  http_ok lb-1 1
+  http_ok lb-2 1
+  db_ok web-1 1
+  http_ok web-1 1
+  redis_ok web-1 1
+  db_ok web-2 1
+  http_ok web-2 1
+  redis_ok web-2 1
+  db_ok web-3 0
+  http_ok web-3 0
+  redis_ok web-3 0
+
+## 5. 알림 규칙
+  InstanceDown state=inactive health=ok
+  ServiceProbeFailed state=inactive health=ok
+
+## 6. 화면은 서버 안(127.0.0.1)에서만 열림
+  127.0.0.1:3000
+  127.0.0.1:9090
+  기본 계정 admin/admin 로그인: HTTP 401
+
+## 7. lb-1에서 monitor로 접속 시도
+  3000 막힘
+  9090 막힘
+  9115 막힘
+  9100 막힘
+
+## 8. terraform plan
+No changes. Your infrastructure matches the configuration.
+
+## 9. terraform apply 결과 (23:28:54 ~ 23:29:02 KST, exit 0). ID 가림
+terraform_data.monitor_config: Creating...
+terraform_data.monitor_config: Creation complete after 0s [id=<ID>]
+cloudstack_instance.monitor: Creating...
+cloudstack_instance.monitor: Creation complete after 7s [id=<ID>]
+
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
