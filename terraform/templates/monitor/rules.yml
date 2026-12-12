@@ -1,0 +1,14 @@
+# max_over_time 조건: 최근 1시간 안에 켜져 있던 적이 있는 대상만 알린다 (아직 안 만든 web-3은 제외).
+groups:
+  - name: compat
+    rules:
+      - alert: InstanceDown
+        expr: up{job="node"} == 0 and max_over_time(up{job="node"}[1h]) == 1
+        for: 1m
+        labels: { severity: critical }
+        annotations: { summary: "{{ $labels.host }} 서버가 1분 넘게 응답하지 않음" }
+      - alert: ServiceProbeFailed
+        expr: probe_success == 0 and max_over_time(probe_success[1h]) == 1
+        for: 15s
+        labels: { severity: critical }
+        annotations: { summary: "{{ $labels.host }}의 {{ $labels.job }} 점검이 15초 넘게 실패" }

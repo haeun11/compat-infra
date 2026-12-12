@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: compat
+    type: file
+    options:
+      path: /opt/monitor/dashboards

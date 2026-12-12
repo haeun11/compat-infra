@@ -1,0 +1,14 @@
+# http_ok: 200으로 응답하는가 / redis_ok, db_ok: web이 캐시·DB에 연결되어 있는가 (/health 본문으로 판단)
+modules:
+  http_ok:
+    prober: http
+    timeout: 3s
+    http: { preferred_ip_protocol: ip4 }
+  redis_ok:
+    prober: http
+    timeout: 3s
+    http: { preferred_ip_protocol: ip4, fail_if_body_not_matches_regexp: ['"redis":true'] }
+  db_ok:
+    prober: http
+    timeout: 3s
+    http: { preferred_ip_protocol: ip4, fail_if_body_not_matches_regexp: ['"db":true'] }

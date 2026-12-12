@@ -55,3 +55,8 @@ output "web_ssh_commands" {
   description = "web 서버 SSH 접속 명령 (lb-1을 거쳐 들어간다)"
   value       = [for ip in local.web_ips : "ssh -J ubuntu@${cloudstack_ipaddress.lb.ip_address}:${var.lb_ssh_public_port} ubuntu@${ip}"]
 }
+
+output "grafana_tunnel_command" {
+  description = "Grafana 보기: 이 명령을 켜 둔 채 브라우저에서 http://localhost:3000 접속"
+  value       = "ssh -N -L 3000:localhost:3000 -J ubuntu@${cloudstack_ipaddress.lb.ip_address}:${var.lb_ssh_public_port} ubuntu@${local.monitor_ip}"
+}

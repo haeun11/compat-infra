@@ -67,6 +67,12 @@ variable "db_ip_host" {
   default     = 40
 }
 
+variable "monitor_ip_host" {
+  description = "monitor 서버 사설 IP의 끝자리"
+  type        = number
+  default     = 50
+}
+
 variable "lb_ssh_public_port" {
   description = "첫 번째 LB의 SSH 공용 포트. 다음 LB는 1씩 커진다 (2220 → lb-1, 2221 → lb-2)"
   type        = number
