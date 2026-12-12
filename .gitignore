@@ -21,3 +21,6 @@ _course/
 
 # Claude Code 개인 설정
 .claude/settings.local.json
+
+# DB 백업 (로컬 보관)
+backups/

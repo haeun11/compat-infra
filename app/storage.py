@@ -14,6 +14,7 @@ from redis.retry import Retry
 log = logging.getLogger("uvicorn.error")
 
 COOLDOWN = 5  # 장애를 만나면 이 시간(초) 동안 다시 시도하지 않는다
+FLUSH_EVERY = 0.5  # 기록을 이 시간(초) 동안 모아 한 번에 저장한다. 요청마다 저장하면 db CPU가 먼저 포화된다
 
 
 class Cache:
@@ -91,9 +92,10 @@ class HistoryWriter:
             rows = [self.queue.get(timeout=0.5)]
         except queue.Empty:
             return []
+        deadline = time.monotonic() + FLUSH_EVERY
         while len(rows) < self.batch:
             try:
-                rows.append(self.queue.get_nowait())
+                rows.append(self.queue.get(timeout=max(0, deadline - time.monotonic())))
             except queue.Empty:
                 break
         return rows

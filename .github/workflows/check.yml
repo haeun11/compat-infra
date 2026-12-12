@@ -1,0 +1,41 @@
+# push할 때마다 코드를 자동으로 검사한다. 클라우드에 접속하지 않고, plan·apply도 하지 않는다 (비밀값이 필요 없다).
+name: 코드 검사
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.2
+          terraform_wrapper: false
+      - name: fmt
+        run: terraform -chdir=terraform fmt -check -recursive
+      - name: validate
+        run: |
+          terraform -chdir=terraform init -backend=false -input=false
+          terraform -chdir=terraform validate
+      - uses: terraform-linters/setup-tflint@v6
+        with:
+          tflint_version: v0.66.0
+      - name: tflint
+        run: tflint --chdir=terraform
+      - uses: aquasecurity/setup-trivy@v0.3.1
+        with:
+          version: v0.77.0
+      - name: trivy와 직접 만든 규칙 (policy/code)
+        run: >
+          trivy config --exit-code 1 --config-check policy/code --check-namespaces user
+          --raw-config-scanners terraform --tf-vars terraform/terraform.tfvars.example terraform
+
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install -r app/requirements-dev.txt
+      - run: cd app && python -m pytest -q

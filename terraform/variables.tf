@@ -99,7 +99,7 @@ variable "lb_count" {
 variable "web_count" {
   description = "웹 서버 대수"
   type        = number
-  default     = 2
+  default     = 3 # S2 성장 시나리오에서 2 → 3 (scenarios/S2-growth.md)
 
   validation {
     condition     = var.web_count >= 1 && var.web_count <= 3
