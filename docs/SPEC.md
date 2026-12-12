@@ -56,6 +56,8 @@
   - 내부에서도 cache(6379)·db(3306)는 web 서버 IP에서만 받도록 각 VM의 ufw 규칙을 cloud-init으로 넣는다.
     - 허용 주소는 web-3 자리(.12)까지 미리 넣는다. web 대수를 바꿀 때 cache·db가 교체되어 데이터가 사라지는 일을 막기 위해서다.
     - SSH(22)는 lb 2대에서만, 상태 수집(node_exporter 9100)은 내부 네트워크에서만 받는다.
+    - lb는 SSH(22)를 VPN 접속 주소에서만, 80번을 가상 라우터와 monitor에서만 받는다. web은 앱 포트(8000)를 lb 2대와 monitor에서만 받는다 (2026-12-13 추가).
+  - SSH는 열쇠(공개키)로만 로그인한다. 비밀번호 로그인과 root 로그인은 모든 서버에서 끈다 (W7 B1 기준, 2026-12-13 추가).
   - 비밀번호(VM·Redis·DB)는 코드에 기본값을 두지 않고 terraform.tfvars로만 받는다. DB의 앱 계정은 조회 기록 표에 넣기·읽기만 할 수 있다.
   - 대안(VPC 2계층 + ACL)은 리포트의 대안 비교에 적는다.
 - **이중화:** lb 2대 + web 2대, lb의 Nginx가 web을 passive 헬스체크
@@ -101,5 +103,5 @@
 ## 9. 측정 도구
 - 부하 테스트: k6
 - 모니터링: Prometheus + node_exporter + Grafana
-- 정적 분석: trivy config (+ tflint)
+- 정적 분석: trivy config + 직접 만든 규칙(`policy/`), 비밀값 검사: gitleaks. `scripts/check.sh`(코드)와 `scripts/check-plan.sh`(plan 결과)로 실행한다
 - 백업: mysqldump 주기 실행 → 복구 시간 측정

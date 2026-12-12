@@ -40,6 +40,11 @@ variable "vpn_cidr" {
   description = "VPN 접속이 방화벽에 도착할 때의 출발지 주소. 인바운드 방화벽에서 이 주소만 허용한다"
   type        = string
   default     = "10.0.0.10/32"
+
+  validation {
+    condition     = can(cidrhost(var.vpn_cidr, 0)) && try(tonumber(split("/", var.vpn_cidr)[1]) >= 24, false)
+    error_message = "vpn_cidr는 /24보다 넓게 열 수 없다 (0.0.0.0/0 금지)."
+  }
 }
 
 # ── 고정 IP (lb .20, .21 / web .10, .11 / cache .30 / db .40) ──────
@@ -106,7 +111,7 @@ variable "web_count" {
 # 기본값을 두지 않는다. terraform.tfvars에만 적는다 (scripts/add-passwords.sh가 무작위 값을 만들어 넣는다).
 # 설정 파일·SQL에 그대로 들어가므로 영문과 숫자만 허용한다.
 variable "vm_password" {
-  description = "ubuntu 계정 비밀번호 (SSH 접속용)"
+  description = "ubuntu 계정 비밀번호 (클라우드 콘솔 비상 접속용, SSH로는 못 쓴다)"
   type        = string
   sensitive   = true
 
@@ -141,7 +146,11 @@ variable "db_password" {
 # ── VM 접속 ───────────────────────────────────────────────────
 
 variable "extra_ssh_authorized_keys" {
-  description = "cloud-init으로 ubuntu 계정에 추가할 공개키 목록 (보통 비워 둔다)"
+  description = "SSH 접속에 쓸 공개키 목록. 비밀번호 로그인을 껐으므로 1개 이상 필요하다"
   type        = list(string)
-  default     = []
+
+  validation {
+    condition     = length(var.extra_ssh_authorized_keys) > 0 && alltrue([for k in var.extra_ssh_authorized_keys : can(regex("^(ssh-|ecdsa-)", k))])
+    error_message = "공개키(.pub 파일 내용)를 1개 이상 넣어야 한다. 없으면 서버에 SSH로 들어갈 수 없다."
+  }
 }

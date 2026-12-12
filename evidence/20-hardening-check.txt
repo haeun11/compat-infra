@@ -1,0 +1,82 @@
+# 보안 조치 후 확인 (2026-12-13 00:34 KST, terraform apply 직후). IP 가림. 조치 전은 evidence/17
+
+## 1. 서버 설정
+서버 | 비밀번호 로그인 | root 로그인 | 내부 방화벽(ufw)
+lb-1 | no | no | active
+lb-2 | no | no | active
+web-1 | no | no | active
+web-2 | no | no | active
+cache | no | no | active
+db | no | no | active
+monitor | no | no | active
+
+## 2. 열쇠 없이 접속 시도 (거절되어야 정상)
+lb 포트 2220: ubuntu@<IP>: Permission denied (publickey).
+lb 포트 2221: ubuntu@<IP>: Permission denied (publickey).
+
+## 3. 내부 방화벽 규칙
+[lb-1]
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW       <VPN 접속 주소>                 
+80/tcp                     ALLOW       <가상라우터>               
+80/tcp                     ALLOW       <monitor>              
+9100/tcp                   ALLOW       <내부 네트워크>            
+
+[web-1]
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW       <lb-1>              
+22/tcp                     ALLOW       <lb-2>              
+9100/tcp                   ALLOW       <내부 네트워크>            
+8000/tcp                   ALLOW       <lb-1>              
+8000/tcp                   ALLOW       <lb-2>              
+8000/tcp                   ALLOW       <monitor>              
+
+
+## 4. 실제로 막히는지
+[cache에서]
+web-1 앱(8000) 막힘
+lb-1 웹(80) 막힘
+lb-1 SSH(22) 막힘
+[lb-1에서]
+web-1 앱(8000) 열림
+web-1 SSH(22) 열림
+cache(6379) 막힘
+db(3306) 막힘
+
+## 5. 서비스 동작 (/health 40회: LB x web 횟수)
+     10 lb-1 {"status":"ok","server":"web-1","redis":true,"db":true}
+     10 lb-1 {"status":"ok","server":"web-2","redis":true,"db":true}
+     10 lb-2 {"status":"ok","server":"web-1","redis":true,"db":true}
+     10 lb-2 {"status":"ok","server":"web-2","redis":true,"db":true}
+
+## 6. 캐시와 DB 기록
+"score":56 "cached":false 
+"score":56 "cached":true 
+기록 2건
+
+## 7. 모니터링: 수집 상태
+cache up=1
+db up=1
+lb-1 up=1
+lb-2 up=1
+monitor up=1
+web-1 up=1
+web-2 up=1
+web-3 up=0
+lb-1 http_ok=1
+lb-2 http_ok=1
+web-1 db_ok=1
+web-1 http_ok=1
+web-1 redis_ok=1
+web-2 db_ok=1
+web-2 http_ok=1
+web-2 redis_ok=1
+web-3 db_ok=0
+web-3 http_ok=0
+web-3 redis_ok=0
+grafana 200
+
+## 8. terraform plan
+No changes. Your infrastructure matches the configuration.

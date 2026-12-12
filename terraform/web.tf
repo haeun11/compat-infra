@@ -10,7 +10,7 @@ locals {
 
   web_user_data = [for i in range(var.web_count) : templatefile("${path.module}/templates/cloud-init.tftpl", {
     role                      = "web"
-    packages                  = ["python3-venv", "curl", "prometheus-node-exporter"]
+    packages                  = ["python3-venv", "curl", "ufw", "prometheus-node-exporter"]
     vm_password               = var.vm_password
     extra_ssh_authorized_keys = var.extra_ssh_authorized_keys
     private_files             = ["/etc/compat.env"]
@@ -29,13 +29,19 @@ locals {
         })
       }
     )
-    commands = [
-      "useradd --system --no-create-home --shell /usr/sbin/nologin compat",
-      "python3 -m venv /opt/compat/venv",
-      "/opt/compat/venv/bin/pip install --no-cache-dir -r /opt/compat/requirements.txt",
-      "systemctl daemon-reload",
-      "systemctl enable --now compat",
-    ]
+    # 앱 포트는 lb 2대와 monitor(서비스 점검)에서만 받는다.
+    commands = concat(
+      local.ufw_base,
+      [for ip in concat(local.lb_ip_slots, [local.monitor_ip]) : "ufw allow from ${ip} to any port ${local.web_port} proto tcp"],
+      ["ufw --force enable"],
+      [
+        "useradd --system --no-create-home --shell /usr/sbin/nologin compat",
+        "python3 -m venv /opt/compat/venv",
+        "/opt/compat/venv/bin/pip install --no-cache-dir -r /opt/compat/requirements.txt",
+        "systemctl daemon-reload",
+        "systemctl enable --now compat",
+      ],
+    )
   })]
 }
 

@@ -6,7 +6,7 @@ locals {
 
   lb_user_data = templatefile("${path.module}/templates/cloud-init.tftpl", {
     role                      = "lb"
-    packages                  = ["nginx", "curl", "prometheus-node-exporter"]
+    packages                  = ["nginx", "curl", "ufw", "prometheus-node-exporter"]
     vm_password               = var.vm_password
     extra_ssh_authorized_keys = var.extra_ssh_authorized_keys
     private_files             = []
@@ -16,7 +16,15 @@ locals {
         web_port = local.web_port
       })
     }
+    # SSH는 VPN 접속 주소에서, 80은 가상 라우터(로드밸런서 규칙)와 monitor(서비스 점검)에서만 받는다.
     commands = [
+      "ufw default deny incoming",
+      "ufw default allow outgoing",
+      "ufw allow from ${var.vpn_cidr} to any port 22 proto tcp",
+      "ufw allow from ${var.network_gateway} to any port 80 proto tcp",
+      "ufw allow from ${local.monitor_ip} to any port 80 proto tcp",
+      "ufw allow from ${var.network_cidr} to any port 9100 proto tcp",
+      "ufw --force enable",
       "rm -f /etc/nginx/sites-enabled/default",
       "nginx -t && systemctl restart nginx",
     ]

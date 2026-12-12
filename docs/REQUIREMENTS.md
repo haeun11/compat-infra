@@ -11,17 +11,17 @@
 | 인프라 자원(네트워크, VM, LB, 보안 규칙, 스토리지)을 Terraform으로 생성. 콘솔에서 만든 건 인정 안 됨 (미사용 시 ③ 12점 0점) | 🟨 | terraform/, evidence/01~03, 07~14 (네트워크·LB·web·cache·db·모니터링 완료) |
 | destroy 후 apply로 재생성 가능 | ⬜ | |
 | `terraform fmt`·`validate` 통과, variables.tf / outputs.tf 분리, `terraform.tfvars.example`만 제공 | 🟨 | terraform/ |
-| 정적 분석 1개 이상(tflint / trivy config / Checkov) + 결과 캡처 + 조치 내용(미조치는 사유) | 🟨 | evidence/15 (조치 전 검사 완료, 조치는 아직) |
+| 정적 분석 1개 이상(tflint / trivy config / Checkov) + 결과 캡처 + 조치 내용(미조치는 사유) | 🟨 | docs/SECURITY.md, evidence/15, 17~22 (검사와 조치 완료, 리포트에 옮기면 끝) |
 | 시나리오 2개 이상 재현·대응, **그중 하나는 S1 또는 S4** | ⬜ | scenarios/ |
-| 시크릿(API 키, 비밀번호, tfvars, tfstate, .env, 키 파일) 실제 값이 제출물·캡처·커밋 이력에 없음 (위반 시 -10점) | 🟨 | .gitignore, evidence/16 (gitleaks 이력 검사 0건. 예전 기본 비밀번호는 이력에 남음) |
+| 시크릿(API 키, 비밀번호, tfvars, tfstate, .env, 키 파일) 실제 값이 제출물·캡처·커밋 이력에 없음 (위반 시 -10점) | 🟨 | .gitignore, evidence/16 (gitleaks 이력 검사 0건. 예전 기본 비밀번호는 2026-12-13 이력에서 \*\*\*\*로 바꿈) |
 | 캡처에서 IP, 키, 계정 정보 가림 | ⬜ | |
-| 오픈소스 사용 시 THIRD_PARTY.md (이름, 버전, 라이선스, 출처) (위반 시 -5점) | ⬜ | |
+| 오픈소스 사용 시 THIRD_PARTY.md (이름, 버전, 라이선스, 출처) (위반 시 -5점) | ✅ | THIRD_PARTY.md |
 | 실제 개인정보 사용 금지, 서비스 이름이 실제 회사와 겹치지 않게 | ✅ | docs/SPEC.md |
 
 ## 권장 (2점)
 | 항목 | 상태 | 근거 |
 |---|---|---|
-| Policy as Code 규칙 2개 이상 (OPA/Conftest, Checkov 커스텀) **또는** CI 파이프라인(push 시 fmt·validate·정적 분석) — 둘 중 하나만 동작해도 2점 | ⬜ | |
+| Policy as Code 규칙 2개 이상 (OPA/Conftest, Checkov 커스텀) **또는** CI 파이프라인(push 시 fmt·validate·정적 분석) — 둘 중 하나만 동작해도 2점 | ✅ | policy/plan 규칙 3개(scripts/check-plan.sh), policy/code 규칙 3개(scripts/check.sh), evidence/18, 22 (위반 사본이 걸리는 것 확인) |
 | 공개 GitHub 저장소 주소를 README에 (+2점, 공개 전 gitleaks 등 시크릿 스캔) | ⬜ | |
 
 ## 평가 항목 (100점)
@@ -50,10 +50,10 @@
 - [ ] 백업·복구와 RPO·RTO 측정 (3)
 
 ### ⑤ 보안·DevSecOps (10)
-- [ ] 접근 제어·최소 권한·네트워크 분리 (3)
-- [ ] Terraform 정적 분석과 조치 (3)
-- [ ] Policy as Code 또는 파이프라인 (2)
-- [ ] 시크릿 관리와 라이선스 정리 (2)
+- [x] 접근 제어·최소 권한·네트워크 분리 (3) — evidence/11, 20
+- [x] Terraform 정적 분석과 조치 (3) — docs/SECURITY.md, evidence/15, 18, 20
+- [x] Policy as Code 또는 파이프라인 (2) — policy/, evidence/18, 22
+- [x] 시크릿 관리와 라이선스 정리 (2) — evidence/16, THIRD_PARTY.md
 
 ### ⑥ AI 활용 (8)
 - [ ] 활용 범위와 방법, 사전 설계·지침 (2) — CLAUDE.md, docs/SPEC.md

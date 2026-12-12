@@ -1,0 +1,215 @@
+# terraform plan 미리 보기: SSH 열쇠 전용 로그인, lb·web 내부 방화벽 켜기 (2026-12-13 00:24 KST, apply 전). IP·ID·학번 가림
+
+terraform_data.lb_config: Refreshing state... [id=<ID>]
+terraform_data.db_config: Refreshing state... [id=<ID>]
+terraform_data.web_config[1]: Refreshing state... [id=<ID>]
+terraform_data.cache_config: Refreshing state... [id=<ID>]
+terraform_data.web_config[0]: Refreshing state... [id=<ID>]
+terraform_data.monitor_config: Refreshing state... [id=<ID>]
+data.cloudstack_service_offering.small: Reading...
+data.cloudstack_network_offering.isolated: Reading...
+data.cloudstack_zone.dku: Reading...
+data.cloudstack_service_offering.medium: Reading...
+data.cloudstack_template.ubuntu: Reading...
+data.cloudstack_zone.dku: Read complete after 0s [id=<ID>]
+data.cloudstack_service_offering.small: Read complete after 0s [id=<ID>]
+data.cloudstack_service_offering.medium: Read complete after 0s [id=<ID>]
+data.cloudstack_template.ubuntu: Read complete after 0s [id=<ID>]
+data.cloudstack_network_offering.isolated: Read complete after 0s [id=<ID>]
+cloudstack_network.main: Refreshing state... [id=<ID>]
+cloudstack_ipaddress.lb: Refreshing state... [id=<ID>]
+cloudstack_egress_firewall.main: Refreshing state... [id=<ID>]
+cloudstack_firewall.lb: Refreshing state... [id=<ID>]
+cloudstack_instance.db: Refreshing state... [id=<ID>]
+cloudstack_instance.web[0]: Refreshing state... [id=<ID>]
+cloudstack_instance.monitor: Refreshing state... [id=<ID>]
+cloudstack_instance.web[1]: Refreshing state... [id=<ID>]
+cloudstack_instance.lb[0]: Refreshing state... [id=<ID>]
+cloudstack_instance.lb[1]: Refreshing state... [id=<ID>]
+cloudstack_instance.cache: Refreshing state... [id=<ID>]
+cloudstack_port_forward.lb: Refreshing state... [id=<ID>]
+cloudstack_loadbalancer_rule.http: Refreshing state... [id=<ID>]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # cloudstack_instance.cache will be replaced due to changes in replace_triggered_by
+-/+ resource "cloudstack_instance" "cache" {
+      + group            = (known after apply)
+      ~ id               = "<ID>" -> (known after apply)
+        name             = "cache-1-<학번>"
+      + project          = (known after apply)
+      ~ tags             = {} -> (known after apply)
+      ~ user_data        = (sensitive value)
+        # (10 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.db will be replaced due to changes in replace_triggered_by
+-/+ resource "cloudstack_instance" "db" {
+      + group            = (known after apply)
+      ~ id               = "<ID>" -> (known after apply)
+        name             = "db-1-<학번>"
+      + project          = (known after apply)
+      ~ tags             = {} -> (known after apply)
+      ~ user_data        = (sensitive value)
+        # (10 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.lb[0] will be replaced due to changes in replace_triggered_by
+-/+ resource "cloudstack_instance" "lb" {
+      + group            = (known after apply)
+      ~ id               = "<ID>" -> (known after apply)
+        name             = "lb-1-<학번>"
+      + project          = (known after apply)
+      ~ tags             = {} -> (known after apply)
+      ~ user_data        = (sensitive value)
+        # (10 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.lb[1] will be replaced due to changes in replace_triggered_by
+-/+ resource "cloudstack_instance" "lb" {
+      + group            = (known after apply)
+      ~ id               = "<ID>" -> (known after apply)
+        name             = "lb-2-<학번>"
+      + project          = (known after apply)
+      ~ tags             = {} -> (known after apply)
+      ~ user_data        = (sensitive value)
+        # (10 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.monitor will be replaced due to changes in replace_triggered_by
+-/+ resource "cloudstack_instance" "monitor" {
+      + group            = (known after apply)
+      ~ id               = "<ID>" -> (known after apply)
+        name             = "monitor-1-<학번>"
+      + project          = (known after apply)
+      ~ tags             = {} -> (known after apply)
+      ~ user_data        = (sensitive value)
+        # (10 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.web[0] will be replaced due to changes in replace_triggered_by
+-/+ resource "cloudstack_instance" "web" {
+      + group            = (known after apply)
+      ~ id               = "<ID>" -> (known after apply)
+        name             = "web-1-<학번>"
+      + project          = (known after apply)
+      ~ tags             = {} -> (known after apply)
+      ~ user_data        = (sensitive value)
+        # (10 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.web[1] will be replaced due to changes in replace_triggered_by
+-/+ resource "cloudstack_instance" "web" {
+      + group            = (known after apply)
+      ~ id               = "<ID>" -> (known after apply)
+        name             = "web-2-<학번>"
+      + project          = (known after apply)
+      ~ tags             = {} -> (known after apply)
+      ~ user_data        = (sensitive value)
+        # (10 unchanged attributes hidden)
+    }
+
+  # cloudstack_loadbalancer_rule.http will be replaced due to changes in replace_triggered_by
+-/+ resource "cloudstack_loadbalancer_rule" "http" {
+      ~ id            = "<ID>" -> (known after apply)
+      ~ member_ids    = [
+          - "<ID>",
+          - "<ID>",
+        ] -> (known after apply)
+        name          = "http-<학번>"
+      + project       = (known after apply)
+        # (7 unchanged attributes hidden)
+    }
+
+  # cloudstack_port_forward.lb will be updated in-place
+  ~ resource "cloudstack_port_forward" "lb" {
+        id            = "<ID>"
+        # (2 unchanged attributes hidden)
+
+      - forward {
+          - private_port       = 22 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 2220 -> null
+          - uuid               = "<ID>" -> null
+          - virtual_machine_id = "<ID>" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - forward {
+          - private_port       = 22 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 2221 -> null
+          - uuid               = "<ID>" -> null
+          - virtual_machine_id = "<ID>" -> null
+            # (1 unchanged attribute hidden)
+        }
+      + forward {
+          + private_port       = 22
+          + protocol           = "tcp"
+          + public_port        = 2220
+          + uuid               = (known after apply)
+          + virtual_machine_id = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+      + forward {
+          + private_port       = 22
+          + protocol           = "tcp"
+          + public_port        = 2221
+          + uuid               = (known after apply)
+          + virtual_machine_id = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # terraform_data.cache_config will be updated in-place
+  ~ resource "terraform_data" "cache_config" {
+        id     = "<ID>"
+      ~ input  = (sensitive value)
+      ~ output = "<해시>" -> (known after apply)
+    }
+
+  # terraform_data.db_config will be updated in-place
+  ~ resource "terraform_data" "db_config" {
+        id     = "<ID>"
+      ~ input  = (sensitive value)
+      ~ output = "<해시>" -> (known after apply)
+    }
+
+  # terraform_data.lb_config will be updated in-place
+  ~ resource "terraform_data" "lb_config" {
+        id     = "<ID>"
+      ~ input  = (sensitive value)
+      ~ output = "<해시>" -> (known after apply)
+    }
+
+  # terraform_data.monitor_config will be updated in-place
+  ~ resource "terraform_data" "monitor_config" {
+        id     = "<ID>"
+      ~ input  = (sensitive value)
+      ~ output = "<해시>" -> (known after apply)
+    }
+
+  # terraform_data.web_config[0] will be updated in-place
+  ~ resource "terraform_data" "web_config" {
+        id     = "<ID>"
+      ~ input  = (sensitive value)
+      ~ output = "<해시>" -> (known after apply)
+    }
+
+  # terraform_data.web_config[1] will be updated in-place
+  ~ resource "terraform_data" "web_config" {
+        id     = "<ID>"
+      ~ input  = (sensitive value)
+      ~ output = "<해시>" -> (known after apply)
+    }
+
+Plan: 8 to add, 7 to change, 8 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

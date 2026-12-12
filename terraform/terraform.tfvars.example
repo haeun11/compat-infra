@@ -12,3 +12,6 @@ db_password    = "MariaDB 비밀번호"
 # 아래는 기본값이 있어 생략 가능
 # vpn_cidr     = "10.0.0.10/32"
 # network_cidr = "192.168.0.0/24"
+
+# SSH 공개키(.pub 파일 내용). 비밀번호 로그인을 껐으므로 꼭 넣는다.
+extra_ssh_authorized_keys = ["ssh-ed25519 본인공개키"]

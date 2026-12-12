@@ -1,0 +1,42 @@
+# 코드 검사 규칙(policy/code/) 시험 (2026-12-13 00:08 KST)
+# 규칙 3개: USR-0001 허용 출처 /24 이하, USR-0002 비밀값 변수 기본값 금지, USR-0003 디스크 20GB 이하
+
+## 1. 일부러 규칙을 어긴 사본: 3가지가 모두 걸려야 한다
+종료 코드 1 (1 = 위반 발견)
+USR-0001 (CRITICAL): vpn_cidr 기본값이 너무 넓다: 0.0.0.0/0
+USR-0002 (HIGH): 변수 api_key에 기본값이 있다
+USR-0003 (MEDIUM): web[0]: 디스크 크기가 없거나 20GB를 넘는다
+USR-0003 (MEDIUM): web[1]: 디스크 크기가 없거나 20GB를 넘는다
+
+## 2. 조치 전 코드 (커밋 5d1a058, 비밀번호 기본값이 있던 때)
+종료 코드 1
+USR-0002 (HIGH): 변수 vm_password에 기본값이 있다
+
+## 3. 현재 코드 전체 검사
+$ bash scripts/check.sh
+== terraform fmt
+-> 통과
+== terraform validate
+Success! The configuration is valid.
+
+-> 통과
+== trivy config (기본 규칙 + policy/code)
+
+Report Summary
+
+┌────────┬───────────┬───────────────────┐
+│ Target │   Type    │ Misconfigurations │
+├────────┼───────────┼───────────────────┤
+│ .      │ terraform │         0         │
+└────────┴───────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+-> 통과
+== gitleaks (커밋 이력)
+12:09AM INF 13 commits scanned.
+12:09AM INF scanned ~142555 bytes (142.55 KB) in 548ms
+12:09AM INF no leaks found
+-> 통과
+종료 코드 0

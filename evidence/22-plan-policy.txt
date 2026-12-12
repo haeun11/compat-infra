@@ -1,0 +1,17 @@
+# plan 결과 정책 검사 (2026-12-13 00:36 KST). 규칙: policy/plan/plan_rules.rego
+# 규칙 3개: 허용 출처 /24 이하 · 밖에 여는 문은 80, 2220, 2221뿐 · 디스크 서버당 20GB 이하
+
+## 1. 현재 코드의 plan
+$ bash scripts/check-plan.sh
+No changes. Your infrastructure matches the configuration.
+plan 정책 검사: 통과
+종료 코드 0
+
+## 2. 일부러 어긴 사본의 plan (apply 안 함): 세 규칙 모두 걸려야 한다
+바꾼 것: 출처 0.0.0.0/0, 3306번 추가, monitor 디스크 50GB
+Plan: 1 to add, 1 to change, 1 to destroy.
+USR-0101 (CRITICAL): [디스크] cloudstack_instance.monitor: 20GB를 넘거나 크기가 없다
+USR-0101 (CRITICAL): [출처] cloudstack_firewall.lb: 너무 넓은 주소 0.0.0.0/0에 열려 있다
+USR-0101 (CRITICAL): [포트] cloudstack_firewall.lb: 허용 목록에 없는 문 3306
+plan 정책 검사: 실패
+종료 코드 1
