@@ -29,7 +29,7 @@
 함께 설치되는 라이브러리: annotated-doc, annotated-types, anyio, h11, pydantic, pydantic_core, typing-inspection(MIT),
 click, idna, starlette(BSD-3-Clause), opentelemetry-api(Apache-2.0), typing_extensions(PSF-2.0)
 
-## 배포·검사 도구 (PC에서 실행, 제출물에 포함하지 않음)
+## 배포·검사 도구 (PC와 GitHub Actions에서 실행, 제출물에 포함하지 않음)
 | 이름 | 버전 | 라이선스 | 출처 |
 |---|---|---|---|
 | Terraform | 1.17.2 | BUSL-1.1 (오픈소스가 아닌 소스 공개 라이선스) | https://github.com/hashicorp/terraform |
@@ -37,6 +37,11 @@ click, idna, starlette(BSD-3-Clause), opentelemetry-api(Apache-2.0), typing_exte
 | Trivy | 0.77.0 | Apache-2.0 | https://github.com/aquasecurity/trivy |
 | Gitleaks | 8.30.1 | MIT | https://github.com/gitleaks/gitleaks |
 | k6 | 2.4.0 | AGPL-3.0 | https://github.com/grafana/k6 |
+| tflint | 0.66.0 | MPL-2.0 | https://github.com/terraform-linters/tflint |
+| actions/checkout | v7 | MIT | https://github.com/actions/checkout |
+| hashicorp/setup-terraform | v4 | MPL-2.0 | https://github.com/hashicorp/setup-terraform |
+| terraform-linters/setup-tflint | v6 | MIT | https://github.com/terraform-linters/setup-tflint |
+| aquasecurity/setup-trivy | v0.3.1 | Apache-2.0 | https://github.com/aquasecurity/setup-trivy |
 
 ## 조건이 있는 라이선스 확인
 - **GPL (MariaDB, ufw):** 프로그램을 배포할 때 소스 공개 의무가 생긴다. 우리는 서버에 설치해 쓰기만 하고 배포하지 않는다.

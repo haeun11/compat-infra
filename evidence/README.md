@@ -16,3 +16,4 @@
 | 38-destroy.txt, 39-recreate.txt | 전체 삭제, 전체 다시 만들기 |
 | 40-recreate-check.md | 재생성 후 동작 확인과 기록 복원 |
 | 41-actions-pass.jpg | push 때 자동 검사 통과 화면 (fmt, validate, tflint, trivy, 앱 테스트) |
+| 42-pc-port-limit.md | PC에서 보내는 시험이 800 RPS쯤에서 막히는 원인 |
