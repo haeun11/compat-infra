@@ -9,10 +9,10 @@
 | 항목 | 상태 | 근거 |
 |---|---|---|
 | 인프라 자원(네트워크, VM, LB, 보안 규칙, 스토리지)을 Terraform으로 생성. 콘솔에서 만든 건 인정 안 됨 (미사용 시 ③ 12점 0점) | 🟨 | terraform/, evidence/01~03, 07~14 (네트워크·LB·web·cache·db·모니터링 완료) |
-| destroy 후 apply로 재생성 가능 | ⬜ | |
+| destroy 후 apply로 재생성 가능 | ✅ | evidence/38~40 (21개 삭제, 21개 생성, 기록 복원까지) |
 | `terraform fmt`·`validate` 통과, variables.tf / outputs.tf 분리, `terraform.tfvars.example`만 제공 | 🟨 | terraform/ |
 | 정적 분석 1개 이상(tflint / trivy config / Checkov) + 결과 캡처 + 조치 내용(미조치는 사유) | 🟨 | docs/SECURITY.md, evidence/15, 17~22 (검사와 조치 완료, 리포트에 옮기면 끝) |
-| 시나리오 2개 이상 재현·대응, **그중 하나는 S1 또는 S4** | 🟨 | scenarios/S1-web-down.md (완료), S2-growth.md (web-3 apply 후 재측정 남음) |
+| 시나리오 2개 이상 재현·대응, **그중 하나는 S1 또는 S4** | ✅ | scenarios/S1-web-down.md, S2-growth.md |
 | 시크릿(API 키, 비밀번호, tfvars, tfstate, .env, 키 파일) 실제 값이 제출물·캡처·커밋 이력에 없음 (위반 시 -10점) | 🟨 | .gitignore, evidence/16 (gitleaks 이력 검사 0건. 예전 기본 비밀번호는 2026-12-13 이력에서 \*\*\*\*로 바꿈) |
 | 캡처에서 IP, 키, 계정 정보 가림 | ⬜ | |
 | 오픈소스 사용 시 THIRD_PARTY.md (이름, 버전, 라이선스, 출처) (위반 시 -5점) | ✅ | THIRD_PARTY.md |
@@ -33,18 +33,18 @@
 ### ② 인프라 설계 (20)
 - [x] 아키텍처·워크플로우 도식과 **구현의 일치** (4)
 - [x] 이중화와 SPOF 제거 (5) — docs/ARCHITECTURE.md 5절, scenarios/S1-web-down.md, evidence/27
-- [ ] 부하 분산·확장·캐시 (5)
+- [x] 부하 분산·확장·캐시 (5) — scenarios/S2-growth.md, evidence/35, 40
 - [ ] 네트워크와 접근 경로 분리 (3)
 - [x] 모니터링 (안내서: 1~7주차 내용이 설계에 드러나야 함) — terraform/monitor.tf, evidence/12~14
 - [x] 대안 비교와 트레이드오프 (3) — docs/ARCHITECTURE.md 6절
 
 ### ③ 구축·재현성 (12)
-- [ ] 서비스 동작 (4)
-- [ ] Terraform 배포와 destroy 후 재생성 (5)
-- [ ] fmt·validate 통과와 변수 분리 (3)
+- [x] 서비스 동작 (4) — evidence/40
+- [x] Terraform 배포와 destroy 후 재생성 (5) — evidence/34, 38~40
+- [x] fmt·validate 통과와 변수 분리 (3) — evidence/33
 
 ### ④ 검증·수치 (15)
-- [x] 부하 테스트와 병목 분석 (5) — 피크 RPS, p95, 병목 지점, 개선 전후 — evidence/23~26
+- [x] 부하 테스트와 병목 분석 (5) — 피크 RPS, p95, 병목 지점, 개선 전후 — evidence/23~26, 35
 - [x] 장애 주입과 페일오버 측정 (4) — scenarios/S1-web-down.md
 - [x] SLI·SLO 정의와 달성 여부 (3) — docs/SLO.md
 - [x] 백업·복구와 RPO·RTO 측정 (3) — evidence/28 (복사본 DB로 훈련)
@@ -66,10 +66,10 @@
 - [x] 규모가 커질 때 바뀌는 점과 위험 요소 (2) — docs/BUSINESS.md 5절
 
 ### ⑧ 시나리오 대응 (20) — 시나리오마다
-- [ ] 상황 설정과 대응 목표 (4)
-- [ ] 재현과 대응 증거: **분 단위 타임라인**, 로그, 캡처 (6)
-- [ ] 개선 설계(Terraform 변경 포함)와 **전후 수치 비교** (6)
-- [ ] 포스트모템: 근본 원인, 재발 방지 (4)
+- [x] 상황 설정과 대응 목표 (4)
+- [x] 재현과 대응 증거: **분 단위 타임라인**, 로그, 캡처 (6)
+- [x] 개선 설계(Terraform 변경 포함)와 **전후 수치 비교** (6)
+- [x] 포스트모템: 근본 원인, 재발 방지 (4)
 
 ## 리포트 (docs/REPORT.md + REPORT.pdf, 내용 동일, 본문 10~30쪽)
 - [ ] 서비스 소개, 우선순위, 요구사항과 규모 가정

@@ -1,0 +1,123 @@
+# 빈 상태에서 전체 다시 만들기 (terraform apply 한 번)
+시작 2026-12-13 09:00:59
+terraform_data.monitor_config: Creating...
+terraform_data.web_config[0]: Creating...
+terraform_data.cache_config: Creating...
+terraform_data.db_config: Creating...
+terraform_data.web_config[0]: Creation complete after 0s [id=a85135c8-1cc1-a01e-1cc5-7b0dd9f7c8dd]
+terraform_data.web_config[2]: Creating...
+terraform_data.web_config[1]: Creating...
+terraform_data.monitor_config: Creation complete after 0s [id=35da7f68-54b8-1891-312c-44b228db35ab]
+terraform_data.lb_config: Creating...
+terraform_data.cache_config: Creation complete after 0s [id=07feedec-fdcf-a3e6-101e-87d9b25185ee]
+terraform_data.db_config: Creation complete after 0s [id=25b80594-a08a-aa75-9fce-686304f28dca]
+terraform_data.web_config[1]: Creation complete after 0s [id=1bb0148a-80e0-4c64-c2b9-d6fb96ee2286]
+terraform_data.web_config[2]: Creation complete after 0s [id=105e04f2-28dd-c184-43f4-52dba401bcf8]
+terraform_data.lb_config: Creation complete after 0s [id=6976ed38-5642-5932-88e7-78b91c279e6d]
+cloudstack_network.main: Creating...
+cloudstack_network.main: Creation complete after 0s [id=ae2455d6-518a-41e9-a6f9-f6feff42a51b]
+cloudstack_ipaddress.lb: Creating...
+cloudstack_egress_firewall.main: Creating...
+cloudstack_ipaddress.lb: Creation complete after 1s [id=142ccf6f-41bc-44fc-919d-40949c6e35d6]
+cloudstack_firewall.lb: Creating...
+cloudstack_egress_firewall.main: Creation complete after 3s [id=ae2455d6-518a-41e9-a6f9-f6feff42a51b]
+cloudstack_instance.cache: Creating...
+cloudstack_instance.db: Creating...
+cloudstack_instance.lb[1]: Creating...
+cloudstack_instance.monitor: Creating...
+cloudstack_instance.web[2]: Creating...
+cloudstack_instance.lb[0]: Creating...
+cloudstack_instance.web[0]: Creating...
+cloudstack_instance.web[1]: Creating...
+cloudstack_firewall.lb: Creation complete after 4s [id=142ccf6f-41bc-44fc-919d-40949c6e35d6]
+cloudstack_instance.cache: Still creating... [00m10s elapsed]
+cloudstack_instance.db: Still creating... [00m10s elapsed]
+cloudstack_instance.monitor: Still creating... [00m10s elapsed]
+cloudstack_instance.lb[1]: Still creating... [00m10s elapsed]
+cloudstack_instance.web[0]: Still creating... [00m10s elapsed]
+cloudstack_instance.web[2]: Still creating... [00m10s elapsed]
+cloudstack_instance.lb[0]: Still creating... [00m10s elapsed]
+cloudstack_instance.web[1]: Still creating... [00m10s elapsed]
+cloudstack_instance.cache: Still creating... [00m20s elapsed]
+cloudstack_instance.db: Still creating... [00m20s elapsed]
+cloudstack_instance.monitor: Still creating... [00m20s elapsed]
+cloudstack_instance.lb[1]: Still creating... [00m20s elapsed]
+cloudstack_instance.web[2]: Still creating... [00m20s elapsed]
+cloudstack_instance.web[0]: Still creating... [00m20s elapsed]
+cloudstack_instance.lb[0]: Still creating... [00m20s elapsed]
+cloudstack_instance.web[1]: Still creating... [00m20s elapsed]
+cloudstack_instance.cache: Still creating... [00m30s elapsed]
+cloudstack_instance.db: Still creating... [00m30s elapsed]
+cloudstack_instance.monitor: Still creating... [00m30s elapsed]
+cloudstack_instance.lb[1]: Still creating... [00m30s elapsed]
+cloudstack_instance.web[2]: Still creating... [00m30s elapsed]
+cloudstack_instance.web[0]: Still creating... [00m30s elapsed]
+cloudstack_instance.lb[0]: Still creating... [00m30s elapsed]
+cloudstack_instance.web[1]: Still creating... [00m30s elapsed]
+cloudstack_instance.cache: Still creating... [00m40s elapsed]
+cloudstack_instance.db: Still creating... [00m40s elapsed]
+cloudstack_instance.monitor: Still creating... [00m40s elapsed]
+cloudstack_instance.lb[1]: Still creating... [00m40s elapsed]
+cloudstack_instance.web[2]: Still creating... [00m40s elapsed]
+cloudstack_instance.web[0]: Still creating... [00m40s elapsed]
+cloudstack_instance.lb[0]: Still creating... [00m40s elapsed]
+cloudstack_instance.web[1]: Still creating... [00m40s elapsed]
+cloudstack_instance.web[2]: Creation complete after 46s [id=15443595-e563-4f33-b9fa-6ad81ab6c692]
+cloudstack_instance.cache: Still creating... [00m50s elapsed]
+cloudstack_instance.db: Still creating... [00m50s elapsed]
+cloudstack_instance.lb[1]: Still creating... [00m50s elapsed]
+cloudstack_instance.monitor: Still creating... [00m50s elapsed]
+cloudstack_instance.web[0]: Still creating... [00m50s elapsed]
+cloudstack_instance.lb[0]: Still creating... [00m50s elapsed]
+cloudstack_instance.web[1]: Still creating... [00m50s elapsed]
+cloudstack_instance.lb[1]: Creation complete after 56s [id=833aa244-1172-43b9-a700-870579462a27]
+cloudstack_instance.monitor: Creation complete after 56s [id=a31d75cf-32a2-4a4e-8d38-93a728c516a6]
+cloudstack_instance.web[0]: Creation complete after 56s [id=dc59a746-71be-48d8-9a35-4465df182cb7]
+cloudstack_instance.cache: Still creating... [01m00s elapsed]
+cloudstack_instance.db: Still creating... [01m00s elapsed]
+cloudstack_instance.lb[0]: Still creating... [01m00s elapsed]
+cloudstack_instance.web[1]: Still creating... [01m00s elapsed]
+cloudstack_instance.db: Creation complete after 1m7s [id=b6301fd5-5699-4e80-8b59-ffe1fb40eb1b]
+cloudstack_instance.lb[0]: Creation complete after 1m7s [id=c8ad7ce0-3c73-4afc-b829-9372391b88ef]
+cloudstack_instance.cache: Creation complete after 1m7s [id=30954662-ef22-4eae-a5cc-9aa660a3eb9e]
+cloudstack_instance.web[1]: Creation complete after 1m7s [id=7a102933-b27e-40b9-8c20-cd2402cd712c]
+cloudstack_port_forward.lb: Creating...
+cloudstack_port_forward.lb: Creation complete after 4s [id=142ccf6f-41bc-44fc-919d-40949c6e35d6]
+cloudstack_loadbalancer_rule.http: Creating...
+cloudstack_loadbalancer_rule.http: Creation complete after 6s [id=6d03b83b-25dc-4ef6-ae3a-7d5e61078606]
+
+Apply complete! Resources: 21 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+cache_private_ip = "192.168.0.30"
+data_ssh_commands = [
+  "ssh -J ubuntu@<공용 IP>:2220 ubuntu@192.168.0.30",
+  "ssh -J ubuntu@<공용 IP>:2220 ubuntu@192.168.0.40",
+]
+db_private_ip = "192.168.0.40"
+grafana_tunnel_command = "ssh -N -L 3000:localhost:3000 -J ubuntu@<공용 IP>:2220 ubuntu@192.168.0.50"
+lb_private_ips = [
+  "192.168.0.20",
+  "192.168.0.21",
+]
+lb_public_ip = "<공용 IP>"
+lb_ssh_commands = [
+  "ssh -p 2220 ubuntu@<공용 IP>",
+  "ssh -p 2221 ubuntu@<공용 IP>",
+]
+network_id = "ae2455d6-518a-41e9-a6f9-f6feff42a51b"
+service_url = "http://<공용 IP>"
+template_id = "5e526193-3f7d-4929-bf6b-bc3360f2a3d8"
+web_private_ips = [
+  "192.168.0.10",
+  "192.168.0.11",
+  "192.168.0.12",
+]
+web_ssh_commands = [
+  "ssh -J ubuntu@<공용 IP>:2220 ubuntu@192.168.0.10",
+  "ssh -J ubuntu@<공용 IP>:2220 ubuntu@192.168.0.11",
+  "ssh -J ubuntu@<공용 IP>:2220 ubuntu@192.168.0.12",
+]
+zone_id = "7b9de49f-6879-4b4e-8c0c-13f7ff0a86d4"
+끝 2026-12-13 09:02:22

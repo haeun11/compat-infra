@@ -13,7 +13,7 @@ flowchart TB
     lb2["lb-2 (.21)<br/>Nginx"]
     web1["web-1 (.10)<br/>FastAPI"]
     web2["web-2 (.11)<br/>FastAPI"]
-    web3["web-3 (.12)<br/>S2에서 추가"]
+    web3["web-3 (.12)<br/>FastAPI, S2에서 추가"]
     cache[("cache (.30)<br/>Redis")]
     db[("db (.40)<br/>MariaDB")]
     mon["monitor (.50)<br/>Prometheus · Grafana"]
@@ -21,11 +21,10 @@ flowchart TB
   client -->|80| vr
   admin -->|2220, 2221| vr
   vr -->|80 라운드로빈| lb1 & lb2
-  lb1 & lb2 -->|8000 라운드로빈| web1 & web2
-  lb1 & lb2 -.-> web3
-  web1 & web2 -->|6379| cache
-  web1 & web2 -->|3306| db
-  mon -.->|9100, /health 5초마다| lb1 & lb2 & web1 & web2 & cache & db
+  lb1 & lb2 -->|8000 라운드로빈| web1 & web2 & web3
+  web1 & web2 & web3 -->|6379| cache
+  web1 & web2 & web3 -->|3306| db
+  mon -.->|9100, /health 5초마다| lb1 & lb2 & web1 & web2 & web3 & cache & db
 ```
 
 ## 2. 요청 처리 흐름
@@ -34,7 +33,7 @@ sequenceDiagram
   participant C as 업장 기기
   participant V as 가상 라우터
   participant L as lb-1 또는 lb-2
-  participant W as web-1 또는 web-2
+  participant W as web-1, 2, 3 중 하나
   participant R as cache (Redis)
   participant D as db (MariaDB)
   C->>V: POST /api/compat (두 사람의 생년월일시)
@@ -83,7 +82,7 @@ flowchart LR
 | 부분 | 대수 | 멈추면 | 판단 |
 |---|---|---|---|
 | lb | 2 | 다른 LB가 모두 받음 (Nginx 정지 실험에서 실패 0개, evidence/27) | 이중화함 |
-| web | 2 | 남은 1대가 처리 (S1에서 실패 0개) | 이중화함 |
+| web | 3 | 남은 2대가 처리 (S1에서 실패 0개) | 이중화함 |
 | cache | 1 | 느려지지만 응답은 계속 (매번 계산) | 1대 유지. 다시 계산할 수 있는 값이다 |
 | db | 1 | 응답은 계속, 기록은 web 메모리에 최대 1만 건 대기 | 1대 유지 + 백업. web까지 재시작되면 대기 중인 기록은 사라진다 |
 | 가상 라우터 | 1 | 전체 중단 | 클라우드가 관리한다. 없애려면 다른 지역에 한 벌 더 필요하다 |
@@ -96,5 +95,5 @@ flowchart LR
 | 네트워크 | 격리 네트워크 1개 + 서버별 ufw | VPC 2계층 + ACL | 구조가 단순하고 수업 방식과 같다. ufw로 서버끼리도 필요한 문만 연다 | 계층 사이를 네트워크 장비에서 막지 못하고 서버마다 설정해야 한다 |
 | 확장 | web을 옆으로 늘리기 (2 → 3) | 큰 서버로 바꾸기 | 장애에도 강해지고 멈추지 않고 늘릴 수 있다 | 서버 수만큼 관리할 것이 늘어난다 |
 | 기록 저장 | 응답 뒤에 모아서 저장 | 응답 전에 바로 저장 | 응답이 db 속도에 묶이지 않는다 | web이 갑자기 꺼지면 아직 못 넣은 기록을 잃는다 |
-| 실행 환경 | VM + systemd | 쿠버네티스 | 서버 7대 규모에서는 관리할 것이 적다 | 자동 확장과 자동 복구를 직접 만들어야 한다 |
+| 실행 환경 | VM + systemd | 쿠버네티스 | 서버 8대 규모에서는 관리할 것이 적다 | 자동 확장과 자동 복구를 직접 만들어야 한다 |
 | db | Small 1대 + 백업 | 주·복제 2대 | 기록이 없어도 응답에는 문제가 없고 비용이 절반이다 | db가 고장 나면 마지막 백업 뒤의 기록을 잃는다 |

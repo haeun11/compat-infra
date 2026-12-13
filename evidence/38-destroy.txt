@@ -1,0 +1,60 @@
+# 전체 삭제 (승인한 destroy plan 그대로 적용)
+시작 2026-12-13 08:59:38
+cloudstack_loadbalancer_rule.http: Destroying... [id=f308584f-74ad-41cf-8882-fc81b547d465]
+cloudstack_instance.monitor: Destroying... [id=61ab616d-c53e-4cca-9649-aa037fc8a538]
+cloudstack_instance.web[0]: Destroying... [id=016dc5b1-44f0-44ec-b016-4780ac70499a]
+cloudstack_instance.web[1]: Destroying... [id=edba5859-e938-47cd-a29c-87d99f3de9b9]
+cloudstack_instance.db: Destroying... [id=d43eaa6b-a623-4424-bfa9-e6d746023ecf]
+cloudstack_instance.cache: Destroying... [id=86d7ac42-14f6-444e-93bf-456ddc9b8b69]
+cloudstack_firewall.lb: Destroying... [id=a3653905-39f7-46e8-8283-08bfeff93670]
+cloudstack_instance.web[2]: Destroying... [id=bdc53b27-706c-4227-a41a-66e7ec9d3a9d]
+cloudstack_firewall.lb: Destruction complete after 6s
+cloudstack_loadbalancer_rule.http: Destruction complete after 6s
+cloudstack_port_forward.lb: Destroying... [id=a3653905-39f7-46e8-8283-08bfeff93670]
+cloudstack_instance.web[1]: Still destroying... [id=edba5859-e938-47cd-a29c-87d99f3de9b9, 00m10s elapsed]
+cloudstack_instance.web[0]: Still destroying... [id=016dc5b1-44f0-44ec-b016-4780ac70499a, 00m10s elapsed]
+cloudstack_instance.cache: Still destroying... [id=86d7ac42-14f6-444e-93bf-456ddc9b8b69, 00m10s elapsed]
+cloudstack_instance.monitor: Still destroying... [id=61ab616d-c53e-4cca-9649-aa037fc8a538, 00m10s elapsed]
+cloudstack_instance.db: Still destroying... [id=d43eaa6b-a623-4424-bfa9-e6d746023ecf, 00m10s elapsed]
+cloudstack_instance.web[2]: Still destroying... [id=bdc53b27-706c-4227-a41a-66e7ec9d3a9d, 00m10s elapsed]
+cloudstack_instance.web[1]: Destruction complete after 10s
+cloudstack_port_forward.lb: Destruction complete after 4s
+cloudstack_ipaddress.lb: Destroying... [id=a3653905-39f7-46e8-8283-08bfeff93670]
+cloudstack_instance.lb[0]: Destroying... [id=b3f2cae7-ceeb-4297-b05c-28eb3b852758]
+cloudstack_instance.lb[1]: Destroying... [id=064bbe5a-5a01-49ff-9c0d-562214969b15]
+cloudstack_ipaddress.lb: Destruction complete after 0s
+cloudstack_instance.db: Destruction complete after 15s
+terraform_data.db_config: Destroying... [id=f3af7589-c721-768e-20be-993e680bc0ff]
+terraform_data.db_config: Destruction complete after 0s
+cloudstack_instance.web[2]: Destruction complete after 15s
+cloudstack_instance.cache: Still destroying... [id=86d7ac42-14f6-444e-93bf-456ddc9b8b69, 00m20s elapsed]
+cloudstack_instance.web[0]: Still destroying... [id=016dc5b1-44f0-44ec-b016-4780ac70499a, 00m20s elapsed]
+cloudstack_instance.monitor: Still destroying... [id=61ab616d-c53e-4cca-9649-aa037fc8a538, 00m20s elapsed]
+cloudstack_instance.lb[0]: Still destroying... [id=b3f2cae7-ceeb-4297-b05c-28eb3b852758, 00m10s elapsed]
+cloudstack_instance.lb[1]: Still destroying... [id=064bbe5a-5a01-49ff-9c0d-562214969b15, 00m10s elapsed]
+cloudstack_instance.web[0]: Destruction complete after 21s
+terraform_data.web_config[1]: Destroying... [id=d17afff2-5595-11ca-aae0-075df9643968]
+terraform_data.web_config[2]: Destroying... [id=c732f087-bcd7-a1d9-69ff-e1ee9da3b2de]
+terraform_data.web_config[0]: Destroying... [id=4d00a63b-be2a-06d3-a916-ef63388f54df]
+terraform_data.web_config[1]: Destruction complete after 0s
+terraform_data.web_config[2]: Destruction complete after 0s
+terraform_data.web_config[0]: Destruction complete after 0s
+cloudstack_instance.cache: Destruction complete after 21s
+cloudstack_instance.monitor: Destruction complete after 21s
+terraform_data.cache_config: Destroying... [id=06588296-c6af-3466-9b79-59972464e088]
+terraform_data.cache_config: Destruction complete after 0s
+terraform_data.monitor_config: Destroying... [id=230dea11-3391-4dad-d51f-7d3e897f8efd]
+terraform_data.monitor_config: Destruction complete after 1s
+cloudstack_instance.lb[1]: Still destroying... [id=064bbe5a-5a01-49ff-9c0d-562214969b15, 00m20s elapsed]
+cloudstack_instance.lb[0]: Still destroying... [id=b3f2cae7-ceeb-4297-b05c-28eb3b852758, 00m20s elapsed]
+cloudstack_instance.lb[1]: Destruction complete after 22s
+cloudstack_instance.lb[0]: Destruction complete after 22s
+terraform_data.lb_config: Destroying... [id=7c6c9387-13cf-9f2b-1335-fbf80e2187c9]
+cloudstack_egress_firewall.main: Destroying... [id=07e5c591-0dad-4d6e-889d-03f144d07c5e]
+terraform_data.lb_config: Destruction complete after 0s
+cloudstack_egress_firewall.main: Destruction complete after 6s
+cloudstack_network.main: Destroying... [id=07e5c591-0dad-4d6e-889d-03f144d07c5e]
+cloudstack_network.main: Destruction complete after 6s
+
+Apply complete! Resources: 0 added, 0 changed, 21 destroyed.
+끝 2026-12-13 09:00:24

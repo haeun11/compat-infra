@@ -1,0 +1,82 @@
+# web-3 추가 apply (승인한 plan 파일 그대로 적용)
+시작 2026-12-13 08:48:56
+cloudstack_loadbalancer_rule.http: Destroying... [id=8c78e07a-8946-4ec7-95eb-e830c45e154c]
+cloudstack_instance.web[1]: Destroying... [id=b455a818-9133-4e22-88e0-f978aee46280]
+cloudstack_instance.web[0]: Destroying... [id=6e2b2fe7-6e75-454d-b878-ea61e1e0b74a]
+cloudstack_loadbalancer_rule.http: Destruction complete after 4s
+cloudstack_instance.lb[0]: Destroying... [id=1a30e722-c330-4a2c-ab29-e953cde97af1]
+cloudstack_instance.lb[1]: Destroying... [id=9d398dab-f32f-4d52-9bca-16495113ec88]
+cloudstack_instance.web[1]: Still destroying... [id=b455a818-9133-4e22-88e0-f978aee46280, 00m10s elapsed]
+cloudstack_instance.web[0]: Still destroying... [id=6e2b2fe7-6e75-454d-b878-ea61e1e0b74a, 00m10s elapsed]
+cloudstack_instance.lb[1]: Still destroying... [id=9d398dab-f32f-4d52-9bca-16495113ec88, 00m10s elapsed]
+cloudstack_instance.lb[0]: Still destroying... [id=1a30e722-c330-4a2c-ab29-e953cde97af1, 00m10s elapsed]
+cloudstack_instance.lb[1]: Destruction complete after 15s
+cloudstack_instance.web[0]: Still destroying... [id=6e2b2fe7-6e75-454d-b878-ea61e1e0b74a, 00m20s elapsed]
+cloudstack_instance.web[1]: Still destroying... [id=b455a818-9133-4e22-88e0-f978aee46280, 00m20s elapsed]
+cloudstack_instance.web[1]: Destruction complete after 22s
+cloudstack_instance.web[0]: Destruction complete after 22s
+terraform_data.web_config[2]: Creating...
+terraform_data.web_config[1]: Modifying... [id=d17afff2-5595-11ca-aae0-075df9643968]
+terraform_data.web_config[0]: Modifying... [id=4d00a63b-be2a-06d3-a916-ef63388f54df]
+terraform_data.web_config[1]: Modifications complete after 0s [id=d17afff2-5595-11ca-aae0-075df9643968]
+terraform_data.web_config[2]: Creation complete after 0s [id=c732f087-bcd7-a1d9-69ff-e1ee9da3b2de]
+terraform_data.web_config[0]: Modifications complete after 0s [id=4d00a63b-be2a-06d3-a916-ef63388f54df]
+cloudstack_instance.web[2]: Creating...
+cloudstack_instance.web[0]: Creating...
+cloudstack_instance.web[1]: Creating...
+cloudstack_instance.lb[0]: Still destroying... [id=1a30e722-c330-4a2c-ab29-e953cde97af1, 00m20s elapsed]
+cloudstack_instance.lb[0]: Destruction complete after 21s
+terraform_data.lb_config: Modifying... [id=7c6c9387-13cf-9f2b-1335-fbf80e2187c9]
+terraform_data.lb_config: Modifications complete after 0s [id=7c6c9387-13cf-9f2b-1335-fbf80e2187c9]
+cloudstack_instance.lb[0]: Creating...
+cloudstack_instance.lb[1]: Creating...
+cloudstack_instance.web[2]: Still creating... [00m10s elapsed]
+cloudstack_instance.web[0]: Still creating... [00m10s elapsed]
+cloudstack_instance.web[1]: Still creating... [00m10s elapsed]
+cloudstack_instance.web[1]: Creation complete after 11s [id=edba5859-e938-47cd-a29c-87d99f3de9b9]
+cloudstack_instance.lb[1]: Still creating... [00m10s elapsed]
+cloudstack_instance.lb[0]: Still creating... [00m10s elapsed]
+cloudstack_instance.lb[1]: Creation complete after 11s [id=064bbe5a-5a01-49ff-9c0d-562214969b15]
+cloudstack_instance.web[0]: Creation complete after 16s [id=016dc5b1-44f0-44ec-b016-4780ac70499a]
+cloudstack_instance.web[2]: Creation complete after 16s [id=bdc53b27-706c-4227-a41a-66e7ec9d3a9d]
+cloudstack_instance.lb[0]: Creation complete after 16s [id=b3f2cae7-ceeb-4297-b05c-28eb3b852758]
+cloudstack_port_forward.lb: Modifying... [id=a3653905-39f7-46e8-8283-08bfeff93670]
+cloudstack_port_forward.lb: Modifications complete after 5s [id=a3653905-39f7-46e8-8283-08bfeff93670]
+cloudstack_loadbalancer_rule.http: Creating...
+cloudstack_loadbalancer_rule.http: Creation complete after 3s [id=f308584f-74ad-41cf-8882-fc81b547d465]
+
+Apply complete! Resources: 7 added, 4 changed, 5 destroyed.
+
+Outputs:
+
+cache_private_ip = "192.168.0.30"
+data_ssh_commands = [
+  "ssh -J ubuntu@<공용 IP>:2220 ubuntu@192.168.0.30",
+  "ssh -J ubuntu@<공용 IP>:2220 ubuntu@192.168.0.40",
+]
+db_private_ip = "192.168.0.40"
+grafana_tunnel_command = "ssh -N -L 3000:localhost:3000 -J ubuntu@<공용 IP>:2220 ubuntu@192.168.0.50"
+lb_private_ips = [
+  "192.168.0.20",
+  "192.168.0.21",
+]
+lb_public_ip = "<공용 IP>"
+lb_ssh_commands = [
+  "ssh -p 2220 ubuntu@<공용 IP>",
+  "ssh -p 2221 ubuntu@<공용 IP>",
+]
+network_id = "07e5c591-0dad-4d6e-889d-03f144d07c5e"
+service_url = "http://<공용 IP>"
+template_id = "5e526193-3f7d-4929-bf6b-bc3360f2a3d8"
+web_private_ips = [
+  "192.168.0.10",
+  "192.168.0.11",
+  "192.168.0.12",
+]
+web_ssh_commands = [
+  "ssh -J ubuntu@<공용 IP>:2220 ubuntu@192.168.0.10",
+  "ssh -J ubuntu@<공용 IP>:2220 ubuntu@192.168.0.11",
+  "ssh -J ubuntu@<공용 IP>:2220 ubuntu@192.168.0.12",
+]
+zone_id = "7b9de49f-6879-4b4e-8c0c-13f7ff0a86d4"
+끝 2026-12-13 08:49:48

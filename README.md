@@ -3,16 +3,16 @@
 로테이션 소개팅 업체와 혼술바가 태블릿에서 부르는 **궁합 계산 API**의 인프라다. 인프라 설계 및 구축 최종 과제이며, 모든 자원을 Terraform으로 만든다.
 
 - 우선순위: 1순위 성능·확장, 2순위 가용성
-- 구성: LB 2대(Nginx), web 2대(FastAPI), cache(Redis), db(MariaDB), monitor(Prometheus·Grafana)
+- 구성: LB 2대(Nginx), web 3대(FastAPI), cache(Redis), db(MariaDB), monitor(Prometheus·Grafana)
 
 ## 구성도
 ```mermaid
 flowchart LR
   c["업장 기기"] --> v["가상 라우터<br/>공용 IP"]
   v --> l1["lb-1"] & l2["lb-2"]
-  l1 & l2 --> w1["web-1"] & w2["web-2"]
-  w1 & w2 --> r[("cache")] & d[("db")]
-  m["monitor"] -.-> l1 & l2 & w1 & w2 & r & d
+  l1 & l2 --> w1["web-1"] & w2["web-2"] & w3["web-3"]
+  w1 & w2 & w3 --> r[("cache")] & d[("db")]
+  m["monitor"] -.-> l1 & l2 & w1 & w2 & w3 & r & d
 ```
 자세한 구성도와 요청·배포·시나리오 흐름도: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
@@ -21,10 +21,11 @@ flowchart LR
 |---|---|---|
 | 100 RPS에서 p95 | 300ms 이하 | 28ms |
 | 100 RPS에서 에러율 | 1% 미만 | 0% |
-| 처리 한계 (클라우드 안에서 측정) | 100 RPS 이상 | 1,496 RPS까지 에러 0%, p95 58ms |
+| 처리 한계 (클라우드 안에서 측정) | 100 RPS 이상 | 1,500 RPS까지 에러 0%, p95 8ms (web 3대) |
 | web 1대 정지 때 실패한 요청 | 실패 10초 이내 | 33개 → 개선 후 0개 |
 | DB 복원 시간 | 15분 | 11초 |
-| 월 비용 (AWS 정가로 환산) | - | 약 149달러, 이용자 1명당 약 25원 |
+| 전체 삭제 후 다시 만들기 | - | 삭제 46초, 생성 83초 |
+| 월 비용 (AWS 정가로 환산) | - | 약 170달러, 이용자 1명당 약 29원 |
 
 전체 표와 측정 조건: [docs/SLO.md](docs/SLO.md)
 
