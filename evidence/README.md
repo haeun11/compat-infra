@@ -15,3 +15,4 @@
 | 36-grafana-web3.png, 37-grafana-s1-final.png | web 3대 부하, 장애 재실험 화면 |
 | 38-destroy.txt, 39-recreate.txt | 전체 삭제, 전체 다시 만들기 |
 | 40-recreate-check.md | 재생성 후 동작 확인과 기록 복원 |
+| 41-actions-pass.jpg | push 때 자동 검사 통과 화면 (fmt, validate, tflint, trivy, 앱 테스트) |

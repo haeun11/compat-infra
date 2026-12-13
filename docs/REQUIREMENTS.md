@@ -22,7 +22,7 @@
 | 항목 | 상태 | 근거 |
 |---|---|---|
 | Policy as Code 규칙 2개 이상 (OPA/Conftest, Checkov 커스텀) **또는** CI 파이프라인(push 시 fmt·validate·정적 분석) — 둘 중 하나만 동작해도 2점 | ✅ | policy/plan 규칙 3개(scripts/check-plan.sh), policy/code 규칙 3개(scripts/check.sh), evidence/18, 22 (위반 사본이 걸리는 것 확인) |
-| 공개 GitHub 저장소 주소를 README에 (+2점, 공개 전 gitleaks 등 시크릿 스캔) | ⬜ | |
+| 공개 GitHub 저장소 주소를 README에 (+2점, 공개 전 gitleaks 등 시크릿 스캔) | ✅ | README.md, evidence/41 (공개 전 gitleaks 이력 검사 0건) |
 
 ## 평가 항목 (100점)
 ### ① 기획·요구사항 (8)

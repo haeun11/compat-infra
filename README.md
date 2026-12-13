@@ -2,6 +2,8 @@
 
 로테이션 소개팅 업체와 혼술바가 태블릿에서 부르는 **궁합 계산 API**의 인프라다. 인프라 설계 및 구축 최종 과제이며, 모든 자원을 Terraform으로 만든다.
 
+저장소: https://github.com/haeun11/compat-infra
+
 - 우선순위: 1순위 성능·확장, 2순위 가용성
 - 구성: LB 2대(Nginx), web 3대(FastAPI), cache(Redis), db(MariaDB), monitor(Prometheus·Grafana)
 
